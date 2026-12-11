@@ -68,10 +68,13 @@
 .event-card__badge--recap {
   position: relative;
   z-index: 1;
-  background: #1f4fa3;
+  background: #123d8c;
   color: #fff !important;
   text-decoration: none !important;
-  &:hover, &:focus { background: #163b7d; }
+  -webkit-font-smoothing: auto;       /* the theme's "antialiased" thins light-on-dark text on macOS */
+  -moz-osx-font-smoothing: auto;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
+  &:hover, &:focus { background: #0b2a66; }
 }
 
 .event-page__meta span { display: block; margin-bottom: 0.2em; }
