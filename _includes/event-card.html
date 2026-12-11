@@ -1,8 +1,14 @@
 {%- assign e = include.event -%}
-<a class="event-card" href="{{ e.url }}">
-  <span class="event-card__badge event-card__badge--{{ e.type }}">{{ e.type_label }}</span>
-  <span class="event-card__title">{{ e.title }}</span>
+{%- comment -%} The whole card links to the event page (stretched title link); a Recap pill, if the event has a recap page, is its own link on top. {%- endcomment -%}
+<div class="event-card">
+  <span class="event-card__badges">
+    <span class="event-card__badge event-card__badge--{{ e.type }}">{{ e.type_label }}</span>
+    {%- if e.recap_url %}
+    <a class="event-card__badge event-card__badge--recap" href="{{ e.recap_url }}">Recap</a>
+    {%- endif %}
+  </span>
+  <a class="event-card__title event-card__link" href="{{ e.url }}">{{ e.title }}</a>
   <span class="event-card__date">{{ e.date_display }}</span>
   {%- if e.people.size > 0 %}{% include event-people.html people=e.people %}{% endif -%}
   <span class="event-card__desc">{{ e.description }}</span>
-</a>
+</div>

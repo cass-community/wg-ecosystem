@@ -7,6 +7,7 @@
 }
 
 .event-card {
+  position: relative;
   display: block;
   padding: 1em 1.25em;
   border: 1px solid $border-color;
@@ -16,7 +17,7 @@
   text-decoration: none;
 
   &:hover,
-  &:focus {
+  &:focus-within {
     border-color: $link-color;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     text-decoration: none;
@@ -26,7 +27,9 @@
 }
 
 .event-card__title {
+  display: block;
   margin: 0.4em 0 0.1em;
+  text-decoration: none;
   font-size: 1.15em;
   font-weight: bold;
   color: $link-color;
@@ -54,6 +57,22 @@
 
 .event-card__badge--panel { background: #5b4b8a; }
 .event-card__badge--working-group-session { background: #2e7d5b; }
+
+/* The card is clickable as a whole through its title link; the Recap pill sits above that. */
+.event-card__link {
+  &:hover, &:focus { text-decoration: none; }
+  &:focus { outline: none; }
+  &::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+}
+.event-card__badges .event-card__badge + .event-card__badge { margin-left: 0.4em; }
+.event-card__badge--recap {
+  position: relative;
+  z-index: 1;
+  background: #1f4fa3;
+  color: #fff !important;
+  text-decoration: none !important;
+  &:hover, &:focus { background: #163b7d; }
+}
 
 .event-page__meta span { display: block; margin-bottom: 0.2em; }
 .event-page__meta .event-card__badge { display: inline-block; }
