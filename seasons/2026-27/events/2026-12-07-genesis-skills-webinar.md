@@ -18,7 +18,7 @@ description: >
 
 **[Recording and recap](./2026-12-07-genesis-skills-webinar/recap/)**: the video with chapters and captions, short highlight clips, a summary, the topics discussed, Q&A, and links mentioned.
 
-- [Slides (PDF)](./2026-12-07-genesis-skills-webinar/2026-12-07-Genesis_Skills_Slides.pdf). License: TODO (as chosen by the presenter).
+- [Slides (PDF)](./2026-12-07-genesis-skills-webinar/2026-12-07-Genesis_Skills_Slides.pdf), posted with the presenter's permission. No license is attached.
 
 Background:
 

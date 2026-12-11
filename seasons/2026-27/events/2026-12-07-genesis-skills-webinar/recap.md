@@ -268,4 +268,4 @@ Send questions for Matt to the [working group mailing list]({{ site.data.upstrea
 - Recorded December 7, 2026, at the CASS Software Ecosystem Working Group webinar. Presenter: Matt Baughman (PPPL). Moderator: Mike Heroux.
 - The video covers the talk and the Q&A. The discussion that continued afterward is not posted; its themes appear in [After the hour](#after-the-hour), without names.
 - Captions were cleaned up from the automatic transcript. Attendee questions are paraphrased and not attributed by name.
-- [Slides (PDF, 35 slides)]({{ page.slides_pdf }}), the full deck as presented, posted with the presenter's permission. License: TODO (as chosen by the presenter).
+- [Slides (PDF, 35 slides)]({{ page.slides_pdf }}), the full deck as presented, posted with the presenter's permission. No license is attached.
