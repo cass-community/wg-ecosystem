@@ -94,7 +94,7 @@
   title: Growing a catalog with the community
   status: open
   summary: The best skills come from the people who run the systems, as when ALCF staff corrected the Aurora skill. Who reviews domain skills, and how to manage a fast-growing contributor base, are open.
-  held_for: 2027-01-04-working-session-tbd
+  held_for: 2027-01-04-genesis-skills-continued
   appearances:
     - event: 2026-12-07-genesis-skills-webinar
       times: ["29:14", "30:46", "35:21"]
@@ -123,7 +123,7 @@
   title: Where a library's skills should live
   status: open
   summary: In the library's own repo, in a shared catalog, or both, and how a catalog points to them without duplicating them. Central to CASS libraries and tools.
-  held_for: 2027-01-04-working-session-tbd
+  held_for: 2027-01-04-genesis-skills-continued
   appearances:
     - event: 2026-12-07-genesis-skills-webinar
       times: ["38:42", "40:22", "42:24", "53:54", "59:33"]
@@ -134,7 +134,7 @@
   title: Skills for numerical libraries
   status: open
   summary: Library skills may be less about running the code than about choosing and tuning it, such as picking an integrator. One skill or several (install, configure, choose, tune) is open.
-  held_for: 2027-01-04-working-session-tbd
+  held_for: 2027-01-04-genesis-skills-continued
   appearances:
     - event: 2026-12-07-genesis-skills-webinar
       qa: [q6, q13]
@@ -165,7 +165,7 @@
   title: Skill safety and evaluation
   status: open
   summary: Does a skill change the outcome, and can a new one be trusted? Same job with and without the skill; who wrote it, who reviewed it, what changed.
-  held_for: 2027-01-04-working-session-tbd
+  held_for: 2027-01-04-genesis-skills-continued
   appearances:
     - event: 2026-12-07-genesis-skills-webinar
       times: ["50:16"]
