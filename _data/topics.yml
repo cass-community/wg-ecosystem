@@ -1,0 +1,173 @@
+# Topic dashboard: what the working group has discussed, across events and seasons.
+#
+# Add a topic once. Each time an event discusses it, add an entry under `appearances`.
+# Status describes the topic across all events; it is updated as the discussion moves on.
+#
+#   id:          short, stable slug (used for anchors: #topic-<id>)
+#   title:       topic as it emerged in discussion
+#   status:      open | settled | research
+#   summary:     one or two sentences, current state of the topic
+#   held_for:    optional; event slug where an open question is scheduled to come back
+#   appearances: one per event
+#     event:     event file slug (YYYY-MM-DD-short-slug)
+#     times:     recording timestamps (m:ss or h:mm:ss) in that event's posted video
+#     slides:    slide numbers in that event's slide PDF, or a note
+#     qa:        anchor ids of Q&A entries on that event's recap page
+#     resources: anchor ids of resources on that event's recap page
+#     note:      optional; what this event added to the topic
+#
+# Recap pages show the topics that list their event. A season- or site-wide
+# dashboard can read the same file later.
+
+- id: what-is-a-skill
+  title: What an agent skill is
+  status: settled
+  summary: A skill is agent-first documentation, a folder with a short SKILL.md and optional scripts, references and assets. Skills carry knowledge; MCP servers provide live, authenticated connections.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["6:18", "8:52"]
+      slides: "4–6"
+      qa: [q3]
+
+- id: genesis-skills-catalog
+  title: The Genesis Skills catalog
+  status: settled
+  summary: A public catalog of 36 skills built across the DOE complex under the Genesis Mission, written to the open Agent Skills spec so it works across agent clients.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["2:38", "5:06", "11:06"]
+      slides: "1–2, 9–11"
+      resources: [r-genesis-skills, r-agent-skills-spec, r-caf]
+
+- id: skill-design-choices
+  title: Design choices for a shared catalog
+  status: settled
+  summary: Just files in git, any agent, small up front with details loaded on demand, and credits and licenses kept next to the skills and checked in CI.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["16:04"]
+      slides: "12–13"
+      resources: [r-genesis-skills]
+
+- id: when-to-write-a-skill
+  title: When a skill is worth writing
+  status: settled
+  summary: Only when the agent can't work it out on its own. If it succeeds in one or two tries, skip the skill; if it takes ten or more, write one.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["17:34"]
+      slides: "14"
+
+- id: context-cost-and-discovery
+  title: Context cost and finding the right skill
+  status: open
+  summary: Every installed skill costs context. Progressive disclosure and a skill-search skill keep it small today; search and subsetting at hundreds of skills is still being worked out.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["19:14", "21:44"]
+      slides: "15–16"
+      qa: [q10]
+
+- id: installing-skills
+  title: Installing skills and partial downloads
+  status: open
+  summary: A small unpack script copies only the domains a project needs. How to fetch part of a growing catalog, and whether to pull external skill repos in as git submodules, is open.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["23:28", "56:18"]
+      slides: "17"
+      qa: [q10]
+      resources: [r-genesis-skills, r-sparse-checkout]
+
+- id: validating-skills
+  title: Validating skills across agents
+  status: settled
+  summary: CI checks format, agent loading rules and bookkeeping; skills are loaded and run in several real agents; merges need two human approvals and disclosed AI use.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["25:26", "54:13"]
+      slides: "18–20"
+      qa: [q9]
+      note: Adding OpenCode to the tested agents was offered.
+
+- id: community-growth-and-review
+  title: Growing a catalog with the community
+  status: open
+  summary: The best skills come from the people who run the systems, as when ALCF staff corrected the Aurora skill. Who reviews domain skills, and how to manage a fast-growing contributor base, are open.
+  held_for: 2027-01-04-working-session-tbd
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["29:14", "30:46", "35:21"]
+      slides: "21–24"
+      qa: [q1, q2]
+
+- id: shipping-skills-is-shipping-software
+  title: Shipping skills is shipping software
+  status: settled
+  summary: Packaging, compatibility matrices, licenses and provenance, and release testing are familiar software problems, now in natural language.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["33:32"]
+      slides: "25–26"
+
+- id: scripts-in-skills
+  title: Scripts and data inside skills
+  status: settled
+  summary: Scripts ship in the skill's folder and SKILL.md says when to run them. Some scripts are runnable tools; others are worked examples for the agent to adapt.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["36:16", "52:58"]
+      qa: [q3, q4, q7]
+
+- id: where-skills-live
+  title: Where a library's skills should live
+  status: open
+  summary: In the library's own repo, in a shared catalog, or both, and how a catalog points to them without duplicating them. Central to CASS libraries and tools.
+  held_for: 2027-01-04-working-session-tbd
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["38:42", "40:22", "42:24", "53:54", "59:33"]
+      slides: "27"
+      qa: [q4, q5, q6, q8, q12, q13]
+
+- id: skills-for-numerical-libraries
+  title: Skills for numerical libraries
+  status: open
+  summary: Library skills may be less about running the code than about choosing and tuning it, such as picking an integrator. One skill or several (install, configure, choose, tune) is open.
+  held_for: 2027-01-04-working-session-tbd
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      qa: [q6, q13]
+      note: Discussed just after the recorded part ended; see the Q&A digest.
+
+- id: hpc-mirroring-and-local-work
+  title: Skills on HPC machines and on laptops
+  status: open
+  summary: One maintained copy of the skills on each DOE machine, alongside the local use most developers rely on. Agents for building run on laptops; agents for doing run where the work is.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["42:54", "57:18"]
+      slides: "28–29"
+      qa: [q11]
+      resources: [r-hpc-bridge, r-academy]
+
+- id: evolving-skills
+  title: Evolving skills from agent sessions
+  status: research
+  summary: Agents propose fixes from failed runs and a person merges them; personal, model-specific and shared layers; skills as procedural memory.
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["46:06"]
+      slides: "30–32"
+      resources: [r-masa, r-dreams, r-coala, r-hpc-agents]
+
+- id: skill-safety-and-evaluation
+  title: Skill safety and evaluation
+  status: open
+  summary: Does a skill change the outcome, and can a new one be trusted? Same job with and without the skill; who wrote it, who reviewed it, what changed.
+  held_for: 2027-01-04-working-session-tbd
+  appearances:
+    - event: 2026-12-07-genesis-skills-webinar
+      times: ["50:16"]
+      slides: "33"
+      resources: [r-skillsbench, r-petsc-agent-eval]

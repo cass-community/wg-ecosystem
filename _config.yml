@@ -71,3 +71,9 @@ exclude:
   - site.config.yml
   - seasons/*/events/*.md
   - resources/*.md
+
+# An event's recording recap is a real page: <event materials folder>/recap.md.
+# Jekyll's "*" also matches "/", so the exclude above would drop it; include
+# wins over exclude, and Jekyll matches include entries against file names.
+include:
+  - recap.md

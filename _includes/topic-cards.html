@@ -1,0 +1,47 @@
+{%- comment -%}
+Topic dashboard cards for one event, from _data/topics.yml.
+Usage: {% include topic-cards.html event="2026-12-07-genesis-skills-webinar" %}
+Resource names come from page.resources (id, title, short), as listed on the recap page.
+Clips come from page.clips, matched by their `topic`.
+Open topics come first. Timestamps seek the recording on the same page (see recap-video.html).
+{%- endcomment -%}
+{%- assign status_order = "open,research,settled" | split: "," -%}
+{%- assign labels = "Open,Research,Settled" | split: "," -%}
+<div class="topic-cards">
+{%- for st in status_order %}
+  {%- assign label = labels[forloop.index0] %}
+  {%- for topic in site.data.topics %}
+    {%- if topic.status != st %}{% continue %}{% endif %}
+    {%- assign app = topic.appearances | where: "event", include.event | first %}
+    {%- unless app %}{% continue %}{% endunless %}
+  <div class="topic-card topic-card--{{ topic.status }}" id="topic-{{ topic.id }}">
+    <span class="topic-card__status">{{ label }}</span>
+    <h3 class="topic-card__title">{{ topic.title }}</h3>
+    <p class="topic-card__summary">{{ topic.summary }}</p>
+    {%- if app.note %}<p class="topic-card__note">{{ app.note }}</p>{% endif %}
+    <ul class="topic-card__links">
+      {%- if app.times %}<li><i class="fas fa-fw fa-play" aria-hidden="true"></i>
+        {% for t in app.times %}<a href="#watch" data-t="{{ t }}">{{ t }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>{% endif %}
+      {%- assign tclips = page.clips | where: "topic", topic.id %}
+      {%- if tclips.size > 0 %}<li><i class="fas fa-fw fa-film" aria-hidden="true"></i>
+        {% for c in tclips %}<a href="#clip-{{ c.id }}">Clip: {{ c.title }}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}</li>{% endif %}
+      {%- if app.slides %}
+        {%- assign slabel = "Slide" %}{% if app.slides contains "–" or app.slides contains "," %}{% assign slabel = "Slides" %}{% endif %}
+        {%- assign sfirst = app.slides | split: "–" | first | split: "," | first | strip %}
+        {%- assign n = sfirst | plus: 0 %}
+        <li><i class="fas fa-fw fa-file-powerpoint" aria-hidden="true"></i>
+        {% if page.slides_pdf and n > 0 %}<a href="{{ page.slides_pdf }}#page={{ n }}">{{ slabel }} {{ app.slides }}</a>{% else %}{% if n > 0 %}{{ slabel }} {% else %}Slides {% endif %}{{ app.slides }}{% endif %}</li>
+      {%- endif %}
+      {%- if app.qa %}<li><i class="fas fa-fw fa-comments" aria-hidden="true"></i>
+        {% for q in app.qa %}<a href="#{{ q }}">{{ q | upcase }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>{% endif %}
+      {%- if app.resources %}<li><i class="fas fa-fw fa-link" aria-hidden="true"></i>
+        {% for r in app.resources %}{% assign res = page.resources | where: "id", r | first %}<a href="#{{ r }}">{% if res %}{{ res.short | default: res.title }}{% else %}{{ r }}{% endif %}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</li>{% endif %}
+    </ul>
+    {%- if topic.held_for %}
+      {%- assign held = site.data.events_all | where: "slug", topic.held_for | first %}
+      {%- if held %}<p class="topic-card__held"><i class="fas fa-fw fa-calendar" aria-hidden="true"></i> Held for the <a href="{{ held.url }}">{{ held.date_display | split: "," | slice: 0, 2 | join: "," }} session</a></p>{% endif %}
+    {%- endif %}
+  </div>
+  {%- endfor %}
+{%- endfor %}
+</div>

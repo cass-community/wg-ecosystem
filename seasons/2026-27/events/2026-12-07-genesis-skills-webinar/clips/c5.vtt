@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.740 --> 00:00:03.790
+So how does it grow?
+
+00:00:03.920 --> 00:00:08.980
+one of the examples, like I talked about
+earlier, is this Aurora skill, where we
+
+00:00:08.980 --> 00:00:14.230
+created a initial skill just based on the
+documentation that was publicly available
+
+00:00:14.230 --> 00:00:16.380
+on the ALCF documentation website.
+
+00:00:16.380 --> 00:00:20.048
+But we had folks from ALCF reach out and
+say, like, hey, there's a better way of
+
+00:00:20.048 --> 00:00:23.855
+doing queuing. This thing in the queue is
+slightly more nuanced than your skill put
+
+00:00:23.855 --> 00:00:27.385
+it, and so they updated it and did a
+really good job, right? It's kind of the
+
+00:00:27.385 --> 00:00:31.008
+old saying is, what's the quickest way to
+get a right answer, is post the wrong
+
+00:00:31.008 --> 00:00:31.330
+answer.
+
+00:00:31.330 --> 00:00:38.325
+And so we've had a lot of folks doing this
+where, you know, we will say, hey, we see
+
+00:00:38.325 --> 00:00:45.070
+folks are, doing XYZ thing with agents or
+with skills, let's create a specialized
+
+00:00:45.070 --> 00:00:46.319
+skill for that.
+
+00:00:46.800 --> 00:00:52.199
+And then, you know, we publish that, and
+somebody gets their hands on it and says,
+
+00:00:52.199 --> 00:00:57.400
+hey, you know, that worked well for A, B,
+and C, but when I got to D, E, and F,
+
+00:00:57.400 --> 00:01:01.866
+it completely broke, and, you know, I'm
+the subject matter expert on this, let me,
+
+00:01:01.866 --> 00:01:05.625
+you know, add all this extra
+documentation, or these new scripts. And
+
+00:01:05.625 --> 00:01:09.873
+so we've worked with a lot of folks within
+the Genesis mission, within the DOE
+
+00:01:09.873 --> 00:01:10.310
+complex.
+
+00:01:10.310 --> 00:01:16.464
+On this, this very iterative development.
+And that is very much how we want to
+
+00:01:16.464 --> 00:01:18.279
+continue going forward.
+

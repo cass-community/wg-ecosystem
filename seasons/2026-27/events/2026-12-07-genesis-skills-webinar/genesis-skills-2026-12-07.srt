@@ -1,0 +1,3984 @@
+1
+00:00:00,290 --> 00:00:06,671
+Great, okay. All right, very good. Welcome
+to the CASS Software Ecosystem Working
+
+2
+00:00:06,671 --> 00:00:13,132
+Group webinar. Just before we get started
+with Matt's presentation, I'd just say a
+
+3
+00:00:13,132 --> 00:00:18,410
+few words about CASS. CASS is the
+Consortium for the Advancement of
+
+4
+00:00:18,410 --> 00:00:24,319
+Scientific Software. It's a relatively
+new, loosely federated organization.
+
+5
+00:00:24,410 --> 00:00:29,765
+of scientific software projects. The, you
+know, funded activities are through the
+
+6
+00:00:29,765 --> 00:00:34,789
+Department of Energy. We have other
+members who come, and we welcome anyone.
+
+7
+00:00:34,850 --> 00:00:41,843
+to participate in these sessions. It's
+intended to be an open conversation about,
+
+8
+00:00:41,843 --> 00:00:43,570
+scientific software.
+
+9
+00:00:43,580 --> 00:00:50,166
+And, one of the… and these are the paid
+member, or I would say the funded members
+
+10
+00:00:50,166 --> 00:00:56,914
+of CASS. FastMath is the math libraries,
+LEADS is, learning, machine learning. PESO
+
+11
+00:00:56,914 --> 00:01:03,500
+is the project that I represent. I'm a co-
+PI with Lois McInnes, and, RAPIDS, and
+
+12
+00:01:03,500 --> 00:01:07,809
+then we've… we take care of cross-cutting
+activities.
+
+13
+00:01:07,960 --> 00:01:14,263
+We sponsor Spack activities in the open
+science community, and then a software
+
+14
+00:01:14,263 --> 00:01:20,646
+ecosystem called E4S. RAPIDS is data and
+viz, S4PST is programming systems, and
+
+15
+00:01:20,646 --> 00:01:27,110
+then STEP is Performance Tools. We have,
+three leaders on CASS, David Bernholdt.
+
+16
+00:01:27,110 --> 00:01:32,770
+Jim Willenbring and Elaine Raybourn, who
+organize our overall CASS efforts.
+
+17
+00:01:32,770 --> 00:01:38,130
+The Software Ecosystem Working Group is
+one of several working groups. In fact, in
+
+18
+00:01:38,130 --> 00:01:42,510
+my experience, working groups are probably
+the most active element.
+
+19
+00:01:42,510 --> 00:01:49,956
+of CASS, and if you want to get involved
+at all with CASS, work… this working
+
+20
+00:01:49,956 --> 00:01:51,310
+group, whoops,
+
+21
+00:01:51,310 --> 00:01:58,230
+There, there are ways to sign up. You
+know, you can go to the… the main page for
+
+22
+00:01:58,230 --> 00:02:03,680
+cass.community, WG ecosystem, to get all
+this information here.
+
+23
+00:02:04,310 --> 00:02:10,180
+And then, today we have the privilege of
+having Matt Baughman join us to talk
+
+24
+00:02:10,180 --> 00:02:14,449
+about, Genesis skills, and I'm very much
+looking forward
+
+25
+00:02:14,450 --> 00:02:20,794
+to his presentation, and… and Matt's okay
+with questions, you know, during his
+
+26
+00:02:20,794 --> 00:02:25,999
+presentation, and so we will take them as…
+as you have them, so…
+
+27
+00:02:26,000 --> 00:02:29,760
+Let me just, escape here and stop sharing.
+
+28
+00:02:30,770 --> 00:02:35,280
+And… there we go. And now we have a lot of
+people on, that's lovely, so…
+
+29
+00:02:35,630 --> 00:02:39,390
+All right, great. So take it away, Matt.
+
+30
+00:02:39,390 --> 00:02:46,100
+- Yep, let me… Hopefully we can redo the,
+miracle screen sharing again?
+
+31
+00:02:46,100 --> 00:02:47,100
+- Yeah.
+
+32
+00:02:50,830 --> 00:02:53,920
+- You should see my… Looks…
+
+33
+00:02:53,920 --> 00:02:57,200
+- Great. Perfect. Great. Take it away.
+
+34
+00:02:57,200 --> 00:02:58,930
+- Awesome, thank you,
+
+35
+00:02:58,930 --> 00:03:05,367
+It's a great honor to be here. I'm very
+glad that you guys invited me to present.
+
+36
+00:03:05,367 --> 00:03:11,725
+We're very excited about getting people
+engaged with skills. We think skills are
+
+37
+00:03:11,725 --> 00:03:17,923
+really part of what the quote-unquote
+Agentic future looks like, especially in
+
+38
+00:03:17,923 --> 00:03:23,089
+terms of things like portability, Agentic
+evolution, if you will.
+
+39
+00:03:23,090 --> 00:03:27,726
+We're not going quite so far as to say
+this is on the critical path to the
+
+40
+00:03:27,726 --> 00:03:32,675
+legendary RSI, recursive self-improvement
+that we've been hearing so much about
+
+41
+00:03:32,675 --> 00:03:37,437
+lately. But we think that this is a good
+basis for humans and agents to work
+
+42
+00:03:37,437 --> 00:03:40,820
+together to really improve the way that we
+do science.
+
+43
+00:03:41,970 --> 00:03:46,745
+So, real quickly, I'll just start with,
+like, who built this, who's responsible
+
+44
+00:03:46,745 --> 00:03:51,761
+for all of this. I want to be super, super
+clear that this is a massive effort from
+
+45
+00:03:51,761 --> 00:03:56,536
+across the DOE complex. Almost two dozen,
+I think we're probably over two dozen
+
+46
+00:03:56,536 --> 00:04:01,311
+contributors now. Many different teams, I
+think we're at 11 labs, maybe even 12
+
+47
+00:04:01,311 --> 00:04:05,360
+labs, have contributed to, not just the
+skills themselves, but the…
+
+48
+00:04:05,360 --> 00:04:07,230
+Efforts behind…
+
+49
+00:04:07,390 --> 00:04:13,096
+some of the things we'll talk about later,
+such as, like, safety and evaluation,
+
+50
+00:04:13,096 --> 00:04:18,873
+distribution, version control, etc. I have
+kind of served as the project lead for
+
+51
+00:04:18,873 --> 00:04:19,810
+this.
+
+52
+00:04:19,810 --> 00:04:25,751
+for… I think we started this almost a year
+ago now, back when skills were very, very
+
+53
+00:04:25,751 --> 00:04:31,127
+young. I think the skills spec was
+announced last October, October 25, and a
+
+54
+00:04:31,127 --> 00:04:36,503
+few of us identified early on that this
+skills paradigm was going to be very
+
+55
+00:04:36,503 --> 00:04:37,503
+important.
+
+56
+00:04:37,890 --> 00:04:42,041
+And also, too, I will not be able to see
+if you have your hand up, so please just
+
+57
+00:04:42,041 --> 00:04:44,910
+interrupt me if you have questions, just
+like Mike said.
+
+58
+00:04:44,930 --> 00:04:50,999
+Also very critical, as part of this
+effort, Nathan Hodas and Stefan Wild, who
+
+59
+00:04:50,999 --> 00:04:57,226
+are the leads of the, the ModCon project,
+which I'll say a few words about in a
+
+60
+00:04:57,226 --> 00:05:03,375
+second, that kind of oversees this, as
+well as Ian Foster, who, is the Agentic
+
+61
+00:05:03,375 --> 00:05:05,030
+lead for, for ModCon.
+
+62
+00:05:06,210 --> 00:05:10,179
+There we go. So what is this Common
+Agentic framework team? Just real quick.
+
+63
+00:05:10,180 --> 00:05:14,720
+part of this, I don't know how familiar
+you guys are with the whole Genesis
+
+64
+00:05:14,720 --> 00:05:19,624
+mission effort that's going on right now.
+Genesis is really this idea that we can
+
+65
+00:05:19,624 --> 00:05:24,346
+combine the work at the 17 national
+laboratories in the United States, as well
+
+66
+00:05:24,346 --> 00:05:28,765
+as now new organizations like NSF, NIH,
+and combine these efforts via AI,
+
+67
+00:05:28,765 --> 00:05:31,610
+basically. We have data that we've created
+over
+
+68
+00:05:31,770 --> 00:05:34,310
+7 or 8 decades now.
+
+69
+00:05:34,590 --> 00:05:39,197
+And we believe that we can use this to
+feed AI effectively to accelerate
+
+70
+00:05:39,197 --> 00:05:44,188
+scientific discovery. Within this Genesis
+mission, we have this Common Agentic
+
+71
+00:05:44,188 --> 00:05:46,619
+Frameworks team, which is really about
+
+72
+00:05:46,620 --> 00:05:51,689
+Defining from the scientific and
+operational perspective what the, ideal
+
+73
+00:05:51,689 --> 00:05:57,320
+Agentic patterning is, creating templates
+for people, creating tools for people,
+
+74
+00:05:57,320 --> 00:05:58,869
+frameworks for people,
+
+75
+00:05:59,100 --> 00:06:04,333
+effectively, upskilling, the entire
+Genesis Ecosystem on how best to use
+
+76
+00:06:04,333 --> 00:06:10,148
+agents. So this is not the only thing we
+do. This is actually a very, very small
+
+77
+00:06:10,148 --> 00:06:15,745
+part of what we do, the skills work, and
+there's a much larger Agentic focus,
+
+78
+00:06:15,745 --> 00:06:19,089
+within the Genesis mission and DOE in
+general.
+
+79
+00:06:20,080 --> 00:06:26,705
+Super quick agent refresher, for folks who
+maybe are new to agents, or haven't, their
+
+80
+00:06:26,705 --> 00:06:32,239
+only exposure might be through a Claude
+Code interface, which is great.
+
+81
+00:06:32,490 --> 00:06:37,515
+Really, all we think about in terms of
+agents is that there's something that's
+
+82
+00:06:37,515 --> 00:06:42,734
+persistent, something that's autonomous,
+pursuing a goal and optimization, and is
+
+83
+00:06:42,734 --> 00:06:44,280
+capable of working in a…
+
+84
+00:06:44,280 --> 00:06:49,390
+We say here, open environment, often that
+means an ill-defined environment, right?
+
+85
+00:06:49,390 --> 00:06:54,688
+We don't know what all the test cases, all
+the, downstream applications might be, and
+
+86
+00:06:54,688 --> 00:06:59,985
+so this is also true for agents that might
+not be LLM-based, right? And this is where
+
+87
+00:06:59,985 --> 00:07:03,039
+we go back to, you know, if you look at
+the, the…
+
+88
+00:07:03,160 --> 00:07:08,467
+history of the word agent in the computing
+community, this goes back to the, I think,
+
+89
+00:07:08,467 --> 00:07:13,461
+the early 90s, this kind of stateful actor
+concept. And they have all these same
+
+90
+00:07:13,461 --> 00:07:18,518
+things, it's just now we use LLMs for the
+kind of logic engine versus some state-
+
+91
+00:07:18,518 --> 00:07:20,079
+space table, effectively.
+
+92
+00:07:22,200 --> 00:07:26,458
+Now, another thing that you hear a lot
+about, probably, if you're in the agent
+
+93
+00:07:26,458 --> 00:07:30,825
+world, is MCPs, right? And I've heard
+people say, you know, why would you have a
+
+94
+00:07:30,825 --> 00:07:35,410
+skill if you can just have an MCP? Or, why
+would you have an MCP when you could just
+
+95
+00:07:35,410 --> 00:07:39,722
+have a skill? We do believe that there is
+a future in which these two different
+
+96
+00:07:39,722 --> 00:07:43,980
+paradigms live together in harmony. We
+don't know if we're there yet. We don't
+
+97
+00:07:43,980 --> 00:07:46,109
+know if we have the best plan for that.
+
+98
+00:07:46,110 --> 00:07:47,769
+But we do think it's possible.
+
+99
+00:07:48,890 --> 00:07:54,369
+One major defining characteristic is MCPs
+are very useful when you have to have some
+
+100
+00:07:54,369 --> 00:07:59,327
+live, authenticated connection, right?
+There has to be a interaction with an
+
+101
+00:07:59,327 --> 00:08:04,285
+external service that needs to be
+maintained, the connection itself needs to
+
+102
+00:08:04,285 --> 00:08:08,329
+be stateful, or perhaps you have a model
+that is less capable.
+
+103
+00:08:08,330 --> 00:08:13,072
+And so you need that more defined
+patterning and template that a skill
+
+104
+00:08:13,072 --> 00:08:18,356
+doesn't offer. Now, the beautiful thing
+about skills, right, is they're really
+
+105
+00:08:18,356 --> 00:08:23,369
+just documentation. At the heart of it,
+they are docs that, agents can use
+
+106
+00:08:23,370 --> 00:08:28,434
+And that works really, really well when
+you have really intelligent models like
+
+107
+00:08:28,434 --> 00:08:33,626
+Opus or Fable, because it allows them to
+take some pattern that you describe, and
+
+108
+00:08:33,626 --> 00:08:35,229
+then riff on it, iterate.
+
+109
+00:08:35,610 --> 00:08:41,439
+innovate, combine, you know, whatever
+action buzzwords you want to use. But if
+
+110
+00:08:41,439 --> 00:08:47,792
+you were to give this to a, you know, some
+wimpy 1 billion parameter model that lives
+
+111
+00:08:47,792 --> 00:08:51,230
+on your laptop, it might not be so
+successful.
+
+112
+00:08:52,550 --> 00:08:58,536
+So, you know, I've said a lot about
+skills. What really is a skill? Well, it's
+
+113
+00:08:58,536 --> 00:09:04,368
+just, it's a markdown file. It's a
+markdown file, sometimes they're packaged
+
+114
+00:09:04,368 --> 00:09:10,584
+with some scripts, references, assets, but
+at the end of the day, it's a markdown
+
+115
+00:09:10,584 --> 00:09:15,189
+file that says, what is the best way to
+accomplish XYZ task.
+
+116
+00:09:15,330 --> 00:09:20,129
+Now, some of the best practices kind of
+vary depending on the…
+
+117
+00:09:20,350 --> 00:09:25,491
+the target application, but skills really
+just are agent-first documentation, and
+
+118
+00:09:25,491 --> 00:09:30,886
+that's the best way to think about it. And
+that's one of the design philosophies that
+
+119
+00:09:30,886 --> 00:09:35,710
+we have started implementing, in our own
+design of skills, is how do we take
+
+120
+00:09:35,710 --> 00:09:40,568
+you know, the many pages of Read the Docs
+for different libraries, different
+
+121
+00:09:40,568 --> 00:09:45,554
+systems, and condense them down into a
+usable skill. Something that agents can
+
+122
+00:09:45,554 --> 00:09:50,540
+read, right? Versus a web page that you as
+a human click through, search, etc.
+
+123
+00:09:52,120 --> 00:09:57,678
+Now, that brings me to this kind of thesis
+that comes from you guys, is that skills
+
+124
+00:09:57,678 --> 00:10:00,290
+are useful, but it's not the hard part.
+
+125
+00:10:00,290 --> 00:10:05,366
+People are the hard part, and evolution
+over time is the hard part, right? And
+
+126
+00:10:05,366 --> 00:10:10,897
+this is true of all software. You know, if
+people didn't change, and the state of the
+
+127
+00:10:10,897 --> 00:10:13,760
+art didn't change, then, you know, we
+would…
+
+128
+00:10:13,980 --> 00:10:17,630
+Some may say, thankfully, or not so
+thankfully, I'll be out of a job, because
+
+129
+00:10:17,630 --> 00:10:21,470
+software could be static, right? We would
+have an end goal, we'd say, software is
+
+130
+00:10:21,470 --> 00:10:25,072
+solved, and that's great. You know,
+fortunately or unfortunately, that's not
+
+131
+00:10:25,072 --> 00:10:25,960
+the case.
+
+132
+00:10:25,960 --> 00:10:31,670
+And so that kind of brings us into the
+meat of the talk. So I'll just go over
+
+133
+00:10:31,670 --> 00:10:37,603
+briefly, kind of what's in this Genesis
+Skills repo, how we built it, what we're
+
+134
+00:10:37,603 --> 00:10:41,089
+currently doing with it in terms of
+validation.
+
+135
+00:10:41,090 --> 00:10:46,319
+How we grow it, and what might be of use
+to you guys,
+
+136
+00:10:46,500 --> 00:10:50,939
+As well as what we're still working on,
+and what we would even like your feedback
+
+137
+00:10:50,939 --> 00:10:55,433
+on. And again, I want to reiterate, please
+ask questions throughout, interrupt me,
+
+138
+00:10:55,433 --> 00:10:59,872
+I'm more than happy to be interrupted. As
+you can tell, that this is not a highly
+
+139
+00:10:59,872 --> 00:11:04,476
+scripted talk. I don't normally do highly
+scripted talks, I just like to ramble. I'm
+
+140
+00:11:04,476 --> 00:11:06,010
+a good academic in that way.
+
+141
+00:11:07,390 --> 00:11:14,154
+So, the Genesis Skills Repository, was
+released in its infancy back in April,
+
+142
+00:11:14,154 --> 00:11:19,689
+internally to the different, teams within
+this Genesis mission.
+
+143
+00:11:19,690 --> 00:11:24,763
+And, it was really there to consolidate a
+bunch of individual skill efforts, that
+
+144
+00:11:24,763 --> 00:11:29,773
+had been popping up within Genesis. Like I
+said, we'd been working on, how do we
+
+145
+00:11:29,773 --> 00:11:34,720
+develop skills, how do we use skills back
+starting in December, but we saw them
+
+146
+00:11:34,720 --> 00:11:38,290
+really becoming popular in the early
+spring of this year.
+
+147
+00:11:38,510 --> 00:11:43,762
+And so we said, okay, we need a
+centralized place, that everybody within
+
+148
+00:11:43,762 --> 00:11:49,596
+Genesis can, push and read skills from
+effectively. This is something that would
+
+149
+00:11:49,596 --> 00:11:54,702
+then come with a higher level of
+validation, something that would come
+
+150
+00:11:54,702 --> 00:12:00,756
+with, very importantly, interoperability.
+We saw a lot of those early skill efforts
+
+151
+00:12:00,756 --> 00:12:01,850
+within Genesis.
+
+152
+00:12:01,850 --> 00:12:07,616
+really focusing on just one coding agent
+or another. Now, the good and the bad
+
+153
+00:12:07,616 --> 00:12:13,382
+thing is, this baseline agent skills
+specification, that was published back in
+
+154
+00:12:13,382 --> 00:12:19,592
+October of 2025, that spec, any skill that
+conforms to that spec, is readable by any
+
+155
+00:12:19,592 --> 00:12:23,510
+one of these numerous coding agents that
+you may use.
+
+156
+00:12:24,860 --> 00:12:30,433
+However, skills that are developed
+specifically for specific coding agents
+
+157
+00:12:30,433 --> 00:12:36,459
+might not be interoperable with others,
+because, OpenAI, Anthropic, Google, they
+
+158
+00:12:36,459 --> 00:12:40,300
+all add custom fields which make the
+skills better.
+
+159
+00:12:40,300 --> 00:12:45,182
+for their specific harness, but makes
+them, either inefficient or, in some
+
+160
+00:12:45,182 --> 00:12:49,867
+cases, flat-out broken for other
+harnesses. And so interoperability was
+
+161
+00:12:49,867 --> 00:12:52,770
+really one of our main things, which is
+why…
+
+162
+00:12:53,020 --> 00:12:58,539
+excuse me, we spend a lot of time on,
+ensuring that we have good validation
+
+163
+00:12:58,539 --> 00:12:59,260
+steps.
+
+164
+00:12:59,260 --> 00:13:03,450
+Which is exactly why, a couple of months
+after, not even a couple of months, I
+
+165
+00:13:03,450 --> 00:13:07,962
+think it was about 6 weeks after we first
+released this to the Genesis community, we
+
+166
+00:13:07,962 --> 00:13:12,260
+kind of rolled it back, because we were
+getting a lot of these technical issues,
+
+167
+00:13:12,260 --> 00:13:15,859
+and then we finally had a public re-
+release to the general public.
+
+168
+00:13:15,860 --> 00:13:20,179
+I think it was early October or late
+September of this year. So there were a
+
+169
+00:13:20,179 --> 00:13:24,669
+couple press releases about it, it got
+good notoriety. Somebody even said, this
+
+170
+00:13:24,669 --> 00:13:28,420
+is the first foundational technology to
+come out of Genesis, which
+
+171
+00:13:28,420 --> 00:13:32,800
+you know, I love that from a marketing
+perspective. I don't know if it's true,
+
+172
+00:13:32,800 --> 00:13:35,159
+but I'd like to think it's true, you know.
+
+173
+00:13:35,630 --> 00:13:41,608
+So, what exactly is in here? Right now,
+it's fairly small, and we try to keep it
+
+174
+00:13:41,608 --> 00:13:47,960
+fairly small, for the hosted version. It's
+36 skills, we split them up into different
+
+175
+00:13:47,960 --> 00:13:49,230
+folders based on,
+
+176
+00:13:49,230 --> 00:13:55,542
+are different… I mean, they're… they are
+folders. We kind of think of them as
+
+177
+00:13:55,542 --> 00:13:57,919
+modules or domains, based on…
+
+178
+00:13:58,270 --> 00:14:04,453
+different capabilities, right? So there
+are, capabilities that might have to deal
+
+179
+00:14:04,453 --> 00:14:10,788
+with evaluation, or using infrastructure,
+skills around safety, or processing data.
+
+180
+00:14:10,788 --> 00:14:17,047
+And if you are using, skills using coding
+agents, you obviously don't need to load
+
+181
+00:14:17,047 --> 00:14:17,200
+in
+
+182
+00:14:17,200 --> 00:14:21,714
+all of these at a given time, you just
+need, perhaps, the skills that are
+
+183
+00:14:21,714 --> 00:14:26,042
+relevant to your workflow, right? You
+know, not everybody needs plasma
+
+184
+00:14:26,042 --> 00:14:28,330
+simulation skills for all their work.
+
+185
+00:14:28,380 --> 00:14:33,290
+And so that is part of the design choices
+that we will go over in a second.
+
+186
+00:14:33,550 --> 00:14:36,930
+So one, one simple example of a skill.
+
+187
+00:14:37,120 --> 00:14:42,121
+We'll talk about this also a little bit
+later, too, is the Aurora skill. So this
+
+188
+00:14:42,121 --> 00:14:47,434
+is basically just something that you would
+pass to your agent to run jobs on the ALCF
+
+189
+00:14:47,434 --> 00:14:52,622
+Aurora machine, which is one of the DOE's
+exascale systems. It's an Intel GPU-based
+
+190
+00:14:52,622 --> 00:14:53,490
+system.
+
+191
+00:14:53,490 --> 00:14:58,228
+And effectively, what this allows your
+coding agent to do… could most of your
+
+192
+00:14:58,228 --> 00:15:03,151
+coding agents go find the documentation,
+or use Slurm commands to kind of weasel
+
+193
+00:15:03,151 --> 00:15:05,120
+their way into submitting a job?
+
+194
+00:15:05,180 --> 00:15:10,206
+Definitely. We've demonstrated this with,
+you know, very, very small models even a
+
+195
+00:15:10,206 --> 00:15:15,170
+year ago, right? The kind of run-of-the-
+mill 7 billion parameter model last year
+
+196
+00:15:15,170 --> 00:15:17,989
+at this time was able to do this
+successfully.
+
+197
+00:15:18,920 --> 00:15:20,100
+however…
+
+198
+00:15:20,140 --> 00:15:26,327
+if you want it done reliably, you want it
+done efficiently, that's kind of where the
+
+199
+00:15:26,327 --> 00:15:32,146
+skills come in, right? And so, for this
+specific example, launching jobs on HPC
+
+200
+00:15:32,146 --> 00:15:33,619
+systems, we've seen,
+
+201
+00:15:33,620 --> 00:15:39,254
+savings in excess of, like, 90% on just
+tokens in terms of getting the machine to
+
+202
+00:15:39,254 --> 00:15:41,550
+do what you want, right? Because…
+
+203
+00:15:41,850 --> 00:15:49,048
+A great and a terrible aspect of today's
+coding agents is they are persistent. They
+
+204
+00:15:49,048 --> 00:15:51,129
+will keep trying things,
+
+205
+00:15:51,400 --> 00:15:55,911
+Which is great, because it'll get them
+done, but it's also terrible, because you
+
+206
+00:15:55,911 --> 00:16:00,478
+can give it one prompt, and it might use
+up your entire weekly quota of agent use
+
+207
+00:16:00,478 --> 00:16:02,790
+from whichever subscription you're using.
+
+208
+00:16:04,450 --> 00:16:08,994
+So how do we build these? How do we create
+a skill? And I'm not talking from the, you
+
+209
+00:16:08,994 --> 00:16:12,789
+know, how do we fit it to the skill spec,
+but, like, what goes into it?
+
+210
+00:16:14,370 --> 00:16:19,500
+effectively, this is… these are files.
+Again, and I, you know, especially with
+
+211
+00:16:19,500 --> 00:16:24,498
+some of the, we'll say, press that not
+this in specific has gotten, but that
+
+212
+00:16:24,498 --> 00:16:29,760
+skills have gotten in general, as well as
+some of the, we'll say, grander claims
+
+213
+00:16:29,760 --> 00:16:32,259
+that we might make, as well as others,
+
+214
+00:16:32,300 --> 00:16:37,833
+we tend to lose sight that these are just
+markdown files, right? Now they're, you
+
+215
+00:16:37,833 --> 00:16:43,093
+know, special fields and whatnot, but at
+the end of the day, they're markdown
+
+216
+00:16:43,093 --> 00:16:44,093
+files. And so…
+
+217
+00:16:45,140 --> 00:16:52,029
+It is a surprisingly simple, but also,
+we'll say, operationally difficult problem
+
+218
+00:16:52,029 --> 00:16:53,730
+to figure out how to
+
+219
+00:16:53,870 --> 00:16:57,729
+properly version control markdown files.
+
+220
+00:16:57,890 --> 00:17:04,246
+Especially when it comes down to things
+like, oh, somebody wanted to change the
+
+221
+00:17:04,246 --> 00:17:08,189
+wording, or change, you know, references,
+and so…
+
+222
+00:17:08,540 --> 00:17:13,909
+Really, we have not figured out a great
+way to do,
+
+223
+00:17:14,250 --> 00:17:19,682
+I guess you'd say very large-scale version
+control on this, just because we have now
+
+224
+00:17:19,682 --> 00:17:24,855
+over 2,000 people in Genesis. All of them
+want to use skills, so we want to make
+
+225
+00:17:24,855 --> 00:17:30,222
+sure what we are putting out makes sense.
+But also, we want to be able to integrate
+
+226
+00:17:30,222 --> 00:17:33,649
+feedback from the community and take
+changes on this.
+
+227
+00:17:35,310 --> 00:17:43,419
+So, another really key point is we… and
+this goes to the evaluation case, we don't
+
+228
+00:17:43,419 --> 00:17:46,880
+want skills for the sake of skills.
+
+229
+00:17:47,100 --> 00:17:52,020
+we… when we first launched this back in
+April within the Genesis community.
+
+230
+00:17:52,140 --> 00:17:57,582
+there was a lot of, like, let's have a
+skill for everything. You know, folks who
+
+231
+00:17:57,582 --> 00:18:02,479
+were even saying, like, let's have skills
+for reading and writing files.
+
+232
+00:18:02,600 --> 00:18:07,951
+Which is just not necessary. Right? These
+take context, these take space on your
+
+233
+00:18:07,951 --> 00:18:13,169
+disk. These are things that we need to
+maintain to make sure that they're safe
+
+234
+00:18:13,169 --> 00:18:14,440
+and usable. And so…
+
+235
+00:18:14,820 --> 00:18:19,149
+what I always tell people when they say,
+you know, when should I make a skill? When
+
+236
+00:18:19,149 --> 00:18:23,478
+should I use a skill? I always tell them,
+like, if your agent can do it within 1 or
+
+237
+00:18:23,478 --> 00:18:27,702
+2 tries, definitely do not use a skill. If
+you can do it within 3 to 5, you might
+
+238
+00:18:27,702 --> 00:18:32,083
+need a skill, or maybe that could just be
+a prompting issue, right? Or something the
+
+239
+00:18:32,083 --> 00:18:33,439
+agent can remember itself.
+
+240
+00:18:33,520 --> 00:18:39,739
+The new paradigms of memory used with
+coding agents is really, really good now.
+
+241
+00:18:40,040 --> 00:18:45,544
+Skills come into play when you have an
+agent that's not able to figure something
+
+242
+00:18:45,544 --> 00:18:49,190
+out, or it might take 10 iterations or
+more to do it.
+
+243
+00:18:49,190 --> 00:18:53,716
+Now the cool thing is, a lot of the
+leading coding agents already have a
+
+244
+00:18:53,716 --> 00:18:58,871
+skill-building skill built into them. Try
+saying that 10 times fast. And what this
+
+245
+00:18:58,871 --> 00:19:03,962
+allows for is the agents to look back at
+their own sessions and say, hey, it took
+
+246
+00:19:03,962 --> 00:19:09,117
+me 10 times to do this thing correctly,
+how can I learn from that and package this
+
+247
+00:19:09,117 --> 00:19:13,140
+into a robust instruction set that I can
+just look at next time?
+
+248
+00:19:15,180 --> 00:19:21,344
+So one thing that we often ask, and you'll
+see why in a minute, is do we have too
+
+249
+00:19:21,344 --> 00:19:27,432
+many skills? Right now, 36, we kind of
+think is not enough. There are still some
+
+250
+00:19:27,432 --> 00:19:33,444
+major areas that we lack coverage, and so
+that's something that we're trying to
+
+251
+00:19:33,444 --> 00:19:34,890
+actively build out.
+
+252
+00:19:34,890 --> 00:19:40,794
+However, those 36 skills, just the names
+and descriptions, which are very tightly
+
+253
+00:19:40,794 --> 00:19:46,188
+regulated on how long they can be in terms
+of reading these into the skill
+
+254
+00:19:46,188 --> 00:19:47,160
+processing,
+
+255
+00:19:47,160 --> 00:19:52,895
+engine, if you will, is already 2,700
+tokens. Now, versus today's frontier
+
+256
+00:19:52,895 --> 00:19:58,707
+models that are all a million token
+context, 2700 is nothing. We have many,
+
+257
+00:19:58,707 --> 00:20:04,907
+many domain scientists operating local
+coding agents, on some of our HPC systems
+
+258
+00:20:04,907 --> 00:20:05,760
+within DOE.
+
+259
+00:20:05,760 --> 00:20:09,210
+And many of these, A, will either have
+much…
+
+260
+00:20:09,240 --> 00:20:15,283
+shorter context, you know, sometimes on
+the order of 16,000 tokens, so, you know,
+
+261
+00:20:15,283 --> 00:20:18,790
+you're already burning through, what, 20%
+here?
+
+262
+00:20:19,570 --> 00:20:25,472
+Or, you just have the fact that you're
+running many, many of these in parallel,
+
+263
+00:20:25,472 --> 00:20:30,179
+and so if you're exposing 2,700 tokens to
+each and every agent,
+
+264
+00:20:30,180 --> 00:20:35,302
+and taking out that KV space, now all of a
+sudden that's limiting the level of
+
+265
+00:20:35,302 --> 00:20:40,686
+parallelism that you can achieve across an
+entire node, because now, if you have a
+
+266
+00:20:40,686 --> 00:20:43,510
+thousand agents being served from one
+node.
+
+267
+00:20:43,510 --> 00:20:49,190
+well, you actually now have 2.7 million
+tokens that are being taken up.
+
+268
+00:20:49,190 --> 00:20:54,489
+And that's a lot of resident RAM space,
+and obviously, anybody who has either
+
+269
+00:20:54,489 --> 00:21:00,201
+rented computing in the last 6 months or
+tried to buy their own computer knows that
+
+270
+00:21:00,201 --> 00:21:04,399
+RAM is at a premium right now, and so we
+want to use it well.
+
+271
+00:21:04,830 --> 00:21:10,229
+However, if you were to load all of these
+in their entirety, and we…
+
+272
+00:21:10,330 --> 00:21:14,407
+you know, I'm very glad we have people
+learning, but we've also had people who
+
+273
+00:21:14,407 --> 00:21:18,326
+have said, oh yeah, I took all the skills
+and I dumped them into my ChatGPT
+
+274
+00:21:18,326 --> 00:21:19,326
+interface.
+
+275
+00:21:19,790 --> 00:21:25,654
+It's a good start. It's not really wise or
+recommended to do, because, right, this is
+
+276
+00:21:25,654 --> 00:21:30,828
+tens of thousands of tokens, and so all of
+these run off of a system called
+
+277
+00:21:30,828 --> 00:21:34,829
+Progressive Disclosure, which basically
+means that we just
+
+278
+00:21:34,920 --> 00:21:41,770
+Show the names, descriptions, and the
+agent will read in the full skill, when it
+
+279
+00:21:41,770 --> 00:21:43,140
+deems necessary.
+
+280
+00:21:44,850 --> 00:21:50,483
+Another capability that we've developed to
+get around this is a skill search skill,
+
+281
+00:21:50,483 --> 00:21:55,845
+right? So we have a couple of different
+ways that an agent can choose to search
+
+282
+00:21:55,845 --> 00:22:01,547
+for skills, and this dramatically reduces
+token usage, especially, too, when we have
+
+283
+00:22:01,547 --> 00:22:06,976
+skills that vary so widely across domains.
+We want to make sure that you're only
+
+284
+00:22:06,976 --> 00:22:08,809
+getting the skills that you
+
+285
+00:22:08,860 --> 00:22:14,966
+actually need. Now, you can do this
+through a manual install unpacking process
+
+286
+00:22:14,966 --> 00:22:17,940
+that I'll talk about in just a second.
+
+287
+00:22:18,280 --> 00:22:24,001
+Or you can just give your agent a single
+skill, which you can paste directly into
+
+288
+00:22:24,001 --> 00:22:29,299
+your interface if you so choose. One skill
+is a lot less egregious than 36.
+
+289
+00:22:29,760 --> 00:22:36,105
+And the name and description will take a
+few dozen tokens. The entire file is, is,
+
+290
+00:22:36,105 --> 00:22:42,296
+I think, a little over a thousand. So, it
+is, it is more than reasonable to say,
+
+291
+00:22:42,296 --> 00:22:48,796
+okay, always load the skill search skill,
+and then you can, search the catalog based
+
+292
+00:22:48,796 --> 00:22:53,439
+on, exact text matches. We are, piloting
+doing this, with a…
+
+293
+00:22:53,440 --> 00:22:58,327
+vector search, a vector database of all
+the other skills. We've even started
+
+294
+00:22:58,327 --> 00:23:03,407
+looking at using decision models to do
+this, right? That's this new paradigm of
+
+295
+00:23:03,407 --> 00:23:04,629
+model where you can
+
+296
+00:23:04,630 --> 00:23:09,769
+kind of give it a state space, and it can
+rank the different options, or say
+
+297
+00:23:09,769 --> 00:23:15,313
+whether, you know, give a Boolean for each
+option to say, do we need this or do we
+
+298
+00:23:15,313 --> 00:23:16,313
+not need this?
+
+299
+00:23:16,560 --> 00:23:21,192
+So this skill search is an active area of
+development, but I think it's something
+
+300
+00:23:21,192 --> 00:23:25,710
+that's really important, especially as we
+get to several hundred skills, which,
+
+301
+00:23:25,710 --> 00:23:29,884
+again, I'll talk about in a second, is
+something that's kind of currently
+
+302
+00:23:29,884 --> 00:23:30,740
+underway.
+
+303
+00:23:30,740 --> 00:23:36,387
+Using it is quite simple. We, again,
+designed this intentionally because a lot
+
+304
+00:23:36,387 --> 00:23:42,179
+of skill engines, I don't know how you may
+have used skills, one popular way was
+
+305
+00:23:42,179 --> 00:23:44,640
+through this Vercel skill gateway.
+
+306
+00:23:44,640 --> 00:23:51,303
+Which is very good, very robust, very
+usable, and definitely enterprise-ready,
+
+307
+00:23:51,303 --> 00:23:55,660
+but it is also, quite large, and quite
+complicated.
+
+308
+00:23:55,660 --> 00:23:59,990
+Right, it's a proprietary solution that's
+gonna hold up against the
+
+309
+00:23:59,990 --> 00:24:06,156
+wild things that Enterprise throws at it,
+but it… at the end of the day, do you need
+
+310
+00:24:06,156 --> 00:24:11,000
+a complex package management system to
+move around Markdown files?
+
+311
+00:24:11,340 --> 00:24:16,579
+So we have an extraordinarily simple
+script, I think it's something like 30 or
+
+312
+00:24:16,579 --> 00:24:18,459
+50 lines, where effectively.
+
+313
+00:24:18,460 --> 00:24:25,249
+we are just selectively moving skills or
+exposing skills, really, to your coding
+
+314
+00:24:25,249 --> 00:24:31,699
+agent. And so you can do this by domain,
+you can do this by specific skills.
+
+315
+00:24:32,860 --> 00:24:37,573
+you can clone this to some high-level
+location, and then just selectively
+
+316
+00:24:37,573 --> 00:24:42,673
+unpack, based on a project, right? When
+you're setting up a new project with an
+
+317
+00:24:42,673 --> 00:24:43,060
+agent.
+
+318
+00:24:43,060 --> 00:24:46,764
+You just say, okay, here's the list of
+skills that I think would be interesting,
+
+319
+00:24:46,764 --> 00:24:50,237
+or, you know, agents are very, very good
+nowadays, and so you can say, just
+
+320
+00:24:50,237 --> 00:24:53,987
+identify the skills that you think you
+would need, do this one time, unpack it to
+
+321
+00:24:53,987 --> 00:24:56,580
+the current project directory, and we can
+go on our way.
+
+322
+00:24:56,850 --> 00:25:03,701
+Again, we want this to be simple. We love
+to overcomplicate things in the technology
+
+323
+00:25:03,701 --> 00:25:04,300
+world.
+
+324
+00:25:04,300 --> 00:25:08,909
+Perhaps it's, you know, charitably, I'd
+like to say it's because we want to be on
+
+325
+00:25:08,909 --> 00:25:12,779
+the cutting edge. Less charitably, I think
+it's because we, we like,
+
+326
+00:25:12,940 --> 00:25:17,741
+We like being needed. Unfortunately, I
+think agents have shown us increasingly
+
+327
+00:25:17,741 --> 00:25:22,543
+that we're not… we're still very much
+needed, but less and less so. I think we
+
+328
+00:25:22,543 --> 00:25:27,283
+need to be intentional about where we
+introduce complexity. All I'm trying to
+
+329
+00:25:27,283 --> 00:25:27,740
+say.
+
+330
+00:25:27,740 --> 00:25:32,601
+So, now the important question, speaking
+of complexity, and is it necessary? How do
+
+331
+00:25:32,601 --> 00:25:34,299
+we know if any of this works?
+
+332
+00:25:34,760 --> 00:25:38,100
+So right now, we're really just doing kind
+of a,
+
+333
+00:25:38,940 --> 00:25:45,541
+I guess you could call it a more robust
+CI, where we, initially check, loading
+
+334
+00:25:45,541 --> 00:25:52,311
+rules for the main, coding harnesses. We
+need to update Cursor now, because it's
+
+335
+00:25:52,311 --> 00:25:54,850
+Grok build, but, such is life.
+
+336
+00:25:54,850 --> 00:26:01,833
+But we also, too, on the, back end, check
+that every single skill, is actually
+
+337
+00:26:01,833 --> 00:26:08,726
+readable and usable by these agents,
+right? So it's not just… it doesn't just
+
+338
+00:26:08,726 --> 00:26:11,949
+follow their, their patterns, their,
+
+339
+00:26:11,950 --> 00:26:16,050
+progressive disclosure engines, it
+actually…
+
+340
+00:26:16,820 --> 00:26:21,962
+it actually loads, it is actually used and
+actually invocable, especially all parts
+
+341
+00:26:21,962 --> 00:26:26,609
+of it. So we make sure that we have 100%
+coverage, effectively, on testing.
+
+342
+00:26:26,609 --> 00:26:31,070
+Bookkeeping is really important,
+especially coming in from a… excuse me…
+
+343
+00:26:31,070 --> 00:26:35,871
+a lot of different parts of the DOE
+complex. We want to make sure that we have
+
+344
+00:26:35,871 --> 00:26:40,549
+licenses correct, we want to make sure
+that provenance is maintained, right,
+
+345
+00:26:40,549 --> 00:26:41,360
+especially if
+
+346
+00:26:41,360 --> 00:26:47,405
+You know, somebody submits a skill and
+another person edits it or updates it, we
+
+347
+00:26:47,405 --> 00:26:48,690
+want to know why.
+
+348
+00:26:48,800 --> 00:26:54,648
+Additionally, too, like, I may have
+overstated a second ago, like, humans are
+
+349
+00:26:54,648 --> 00:27:00,573
+incredibly important in this process. So
+we have, usually at least two people,
+
+350
+00:27:00,573 --> 00:27:05,814
+approve in order to merge. This has
+started to grow as we have people
+
+351
+00:27:05,814 --> 00:27:08,320
+iterating on each other's skills.
+
+352
+00:27:08,410 --> 00:27:13,224
+And we just want to make sure that
+everybody in the line of provenance has
+
+353
+00:27:13,224 --> 00:27:18,168
+direct visibility into, kind of, what
+their skills are doing and how they're
+
+354
+00:27:18,168 --> 00:27:23,307
+used. Especially, too, we have tags that
+we try to maintain around which skills
+
+355
+00:27:23,307 --> 00:27:26,820
+were updated by AI and which ones were
+human verified.
+
+356
+00:27:27,060 --> 00:27:32,296
+like I said earlier, skills… er, AI agents
+are really, really good at producing
+
+357
+00:27:32,296 --> 00:27:37,068
+skills from their past sessions, but
+they're also really, really good at
+
+358
+00:27:37,068 --> 00:27:40,979
+making, kind of, goofy mistakes. And so
+that is kind of why
+
+359
+00:27:41,570 --> 00:27:46,930
+We want to make sure that, again, this
+provenance is maintained.
+
+360
+00:27:47,900 --> 00:27:52,499
+This is what I said a second ago, we, we
+just make sure that everything is… is…
+
+361
+00:27:52,500 --> 00:27:57,581
+truly usable, in production with the
+different agents, and so we go through a
+
+362
+00:27:57,581 --> 00:28:02,464
+couple hundred checks just to make sure
+that they're discoverable, usable,
+
+363
+00:28:02,464 --> 00:28:08,007
+everything executes properly, and that we
+have coverage over the entire space of the
+
+364
+00:28:08,007 --> 00:28:13,286
+skill that's submitted. We've had a bunch
+of skills submitted where there is no…
+
+365
+00:28:13,286 --> 00:28:17,179
+there is no pointers, effectively, to many
+of the artifacts
+
+366
+00:28:17,180 --> 00:28:20,608
+And they were just included because
+presumably they were agent-created, and
+
+367
+00:28:20,608 --> 00:28:24,310
+the agent's saying, let's throw everything
+into the skill, and we just don't need
+
+368
+00:28:24,310 --> 00:28:24,610
+that.
+
+369
+00:28:24,610 --> 00:28:30,056
+Right? So this is a very important part
+for us, again, just to maintain
+
+370
+00:28:30,056 --> 00:28:31,056
+simplicity.
+
+371
+00:28:31,080 --> 00:28:37,379
+We like to think of skills as the way
+that, humans and agents can still.
+
+372
+00:28:37,380 --> 00:28:42,000
+be at parity in terms of documentation,
+right? Because if you're throwing
+
+373
+00:28:42,000 --> 00:28:47,315
+megabytes of scripts into something that's
+supposed to be a simple file, no human is
+
+374
+00:28:47,315 --> 00:28:52,505
+ever going to review that, and once again,
+we have this asymmetry where agents are
+
+375
+00:28:52,505 --> 00:28:57,821
+producing things that only agents consume,
+and yes, there are absolutely areas where
+
+376
+00:28:57,821 --> 00:28:59,719
+that is the way of the future.
+
+377
+00:28:59,720 --> 00:29:05,797
+But not here. This is… this is something…
+skills are our paradigm that exists
+
+378
+00:29:05,797 --> 00:29:11,479
+because we need that… that bridge between
+human and agent documentation.
+
+379
+00:29:11,600 --> 00:29:15,660
+You know, something that's not purely
+agent, but also not purely human.
+
+380
+00:29:17,190 --> 00:29:20,240
+So how does it grow?
+
+381
+00:29:20,370 --> 00:29:25,430
+one of the examples, like I talked about
+earlier, is this Aurora skill, where we
+
+382
+00:29:25,430 --> 00:29:30,680
+created a initial skill just based on the
+documentation that was publicly available
+
+383
+00:29:30,680 --> 00:29:32,830
+on the ALCF documentation website.
+
+384
+00:29:32,830 --> 00:29:36,498
+But we had folks from ALCF reach out and
+say, like, hey, there's a better way of
+
+385
+00:29:36,498 --> 00:29:40,304
+doing queuing. This thing in the queue is
+slightly more nuanced than your skill put
+
+386
+00:29:40,304 --> 00:29:43,835
+it, and so they updated it and did a
+really good job, right? It's kind of the
+
+387
+00:29:43,835 --> 00:29:47,458
+old saying is, what's the quickest way to
+get a right answer, is post the wrong
+
+388
+00:29:47,458 --> 00:29:47,780
+answer.
+
+389
+00:29:47,780 --> 00:29:54,775
+And so we've had a lot of folks doing this
+where, you know, we will say, hey, we see
+
+390
+00:29:54,775 --> 00:30:01,520
+folks are, doing XYZ thing with agents or
+with skills, let's create a specialized
+
+391
+00:30:01,520 --> 00:30:02,769
+skill for that.
+
+392
+00:30:03,250 --> 00:30:08,649
+And then, you know, we publish that, and
+somebody gets their hands on it and says,
+
+393
+00:30:08,649 --> 00:30:13,850
+hey, you know, that worked well for A, B,
+and C, but when I got to D, E, and F,
+
+394
+00:30:13,850 --> 00:30:18,316
+it completely broke, and, you know, I'm
+the subject matter expert on this, let me,
+
+395
+00:30:18,316 --> 00:30:22,075
+you know, add all this extra
+documentation, or these new scripts. And
+
+396
+00:30:22,075 --> 00:30:26,323
+so we've worked with a lot of folks within
+the Genesis mission, within the DOE
+
+397
+00:30:26,323 --> 00:30:26,760
+complex.
+
+398
+00:30:26,760 --> 00:30:32,914
+On this, this very iterative development.
+And that is very much how we want to
+
+399
+00:30:32,914 --> 00:30:34,729
+continue going forward.
+
+400
+00:30:34,810 --> 00:30:40,653
+Okay, this is what I just said, they
+updated queues, changed the limits, error
+
+401
+00:30:40,653 --> 00:30:42,900
+messages, etc. to be expected.
+
+402
+00:30:42,900 --> 00:30:46,679
+- Matt, there's a question in the chat
+I'll read to you. It's from Tony Ramirez.
+
+403
+00:30:46,680 --> 00:30:47,030
+- Please.
+
+404
+00:30:47,030 --> 00:30:53,135
+- Says, I may have missed, are human
+reviewers two repo owners, members, or can
+
+405
+00:30:53,135 --> 00:30:55,530
+it be external experts as well?
+
+406
+00:30:55,950 --> 00:30:58,519
+- So, right now, it has been…
+
+407
+00:30:58,520 --> 00:31:04,651
+internal repo owners, specifically within
+the Genesis mission. We… this was actually
+
+408
+00:31:04,651 --> 00:31:09,979
+a conversation we were having just last
+week, because we had some, skills
+
+409
+00:31:09,979 --> 00:31:16,184
+submitted on astronomy, and none of us are
+astronomers, and so we were thinking about
+
+410
+00:31:16,184 --> 00:31:19,760
+how to do this in a, intentional way. I
+think if…
+
+411
+00:31:19,760 --> 00:31:23,500
+We had folks who were ready and willing to
+review.
+
+412
+00:31:23,500 --> 00:31:30,540
+that would be an incredible, incredible
+use of the community. There are some,
+
+413
+00:31:31,560 --> 00:31:37,296
+I guess, procedural or operational things
+that we have to go through, just because,
+
+414
+00:31:37,296 --> 00:31:42,618
+licensing-wise, right now, this is fully
+within the Genesis community, and so
+
+415
+00:31:42,618 --> 00:31:44,760
+generally, only people who have
+
+416
+00:31:44,760 --> 00:31:53,286
+association with one of the 300 Genesis
+RFA projects, or are part of the core
+
+417
+00:31:53,286 --> 00:31:55,390
+Genesis team, have,
+
+418
+00:31:55,690 --> 00:32:01,262
+Are we accepting commits and PRs from? So
+presumably we would do the same for
+
+419
+00:32:01,262 --> 00:32:06,616
+reviewers, but I think there's a good
+argument to be made in the future to
+
+420
+00:32:06,616 --> 00:32:09,149
+expand that much, much more widely.
+
+421
+00:32:09,170 --> 00:32:14,499
+I think right now it's a human bandwidth
+problem, right? We don't have a huge
+
+422
+00:32:14,499 --> 00:32:20,175
+catalog of people we can pull from, and
+also, we don't have the human bandwidth to
+
+423
+00:32:20,175 --> 00:32:20,680
+go find
+
+424
+00:32:20,680 --> 00:32:25,930
+experts in many cases. But we would love
+to expand that, I think.
+
+425
+00:32:29,020 --> 00:32:32,690
+Hopefully that answered the question.
+
+426
+00:32:33,440 --> 00:32:40,707
+In terms of continuing to grow the
+repository, we've had, 6 pull requests, I
+
+427
+00:32:40,707 --> 00:32:47,879
+think it's something like 11 extra skills
+that have been contributed by the
+
+428
+00:32:47,879 --> 00:32:50,269
+community. Again, we had,
+
+429
+00:32:50,270 --> 00:32:57,950
+2,000 new people joined Genesis about 6
+weeks ago, and so this has been a big,
+
+430
+00:32:58,330 --> 00:33:03,497
+I'm not gonna say growing pain, but a
+period of growth in which we are… are
+
+431
+00:33:03,497 --> 00:33:08,801
+having to adapt, kind of, how we do
+things. And I think that's… that could be
+
+432
+00:33:08,801 --> 00:33:10,799
+one thing where I would love,
+
+433
+00:33:11,230 --> 00:33:18,029
+External opinions, external help of
+what's… what is the best way to,
+
+434
+00:33:18,390 --> 00:33:23,322
+To kind of manage these large artifacts
+going forward, when you have all these
+
+435
+00:33:23,322 --> 00:33:27,939
+people contributing, editing, etc, in a
+way that we can still verify that
+
+436
+00:33:27,939 --> 00:33:31,290
+everything, everything is operating how it
+should be.
+
+437
+00:33:34,200 --> 00:33:38,647
+So, yeah, this is… this is basically what
+I said, the best skills come from the
+
+438
+00:33:38,647 --> 00:33:43,320
+people who actually run the systems, the
+subject matter experts, etc. But all these
+
+439
+00:33:43,320 --> 00:33:47,373
+are not new problems, right? These are
+things that RSEs, regular soft… I
+
+440
+00:33:47,373 --> 00:33:51,820
+shouldn't say regular software engineers…
+software engineers of all flavors and
+
+441
+00:33:51,820 --> 00:33:52,530
+skill sets.
+
+442
+00:33:52,530 --> 00:33:57,610
+have always run into, right? How do we
+properly package things? How do we
+
+443
+00:33:57,610 --> 00:34:02,342
+install? How do we do compatibility
+checks? Manage licensing, manage
+
+444
+00:34:02,342 --> 00:34:08,049
+attribution, and do very robust testing?
+These are not new problems, it's just now
+
+445
+00:34:08,049 --> 00:34:13,338
+new in that everything is in natural
+language. So, obviously, the thing that
+
+446
+00:34:13,338 --> 00:34:16,400
+has been suggested to us many, many times
+is
+
+447
+00:34:16,419 --> 00:34:20,826
+well, why don't you just have Copilot
+review it? And somebody decided that we
+
+448
+00:34:20,826 --> 00:34:25,404
+should have Copilot review it, so now we
+have Copilot running on all of our PRs,
+
+449
+00:34:25,404 --> 00:34:26,404
+which is…
+
+450
+00:34:26,950 --> 00:34:33,378
+I'm not convinced it's net helpful yet.
+But, you know, even setting up a more
+
+451
+00:34:33,378 --> 00:34:35,799
+robust Agentic review system,
+
+452
+00:34:36,150 --> 00:34:43,900
+Which, more or less is, right, how we do
+the verification for coverage and loading
+
+453
+00:34:43,900 --> 00:34:49,193
+for those skills when we try to actually
+load them into an agent harness, right? We
+
+454
+00:34:49,193 --> 00:34:54,487
+have to rely on an agent to check the many
+hundreds of thousands of lines of traces
+
+455
+00:34:54,487 --> 00:34:59,270
+of doing some task where it's loading in,
+but that's, you know, a much more
+
+456
+00:34:59,270 --> 00:35:00,609
+constrained use case.
+
+457
+00:35:00,760 --> 00:35:02,380
+It's… it's much…
+
+458
+00:35:02,850 --> 00:35:08,860
+riskier to just say, hey, here are our
+goals, go… go version control this, and,
+
+459
+00:35:08,860 --> 00:35:14,870
+you know, just work in a loop, merging PRs
+to your heart's content. That's not…
+
+460
+00:35:15,000 --> 00:35:18,989
+at least I'm not there yet. Some folks
+are,
+
+461
+00:35:19,510 --> 00:35:21,900
+But I don't know if that's the best
+solution.
+
+462
+00:35:21,900 --> 00:35:26,894
+- Do you… do you… this is my question, do
+you have any… do you have any kind of
+
+463
+00:35:26,894 --> 00:35:32,204
+workflow or project management, you know,
+process in place? Like, you know, planning
+
+464
+00:35:32,204 --> 00:35:37,388
+and executing types of approaches, or… or
+is everybody moving on their own for the
+
+465
+00:35:37,388 --> 00:35:38,388
+most part?
+
+466
+00:35:38,510 --> 00:35:42,472
+- Yeah, so right now, it's pretty much on
+our own. We went, obviously, for a long
+
+467
+00:35:42,472 --> 00:35:46,091
+time not really having that many
+contributors. Every once in a while, we'd
+
+468
+00:35:46,091 --> 00:35:50,052
+have somebody say, like, hey, I have, you
+know, a couple of skills, but they were
+
+469
+00:35:50,052 --> 00:35:52,840
+people that we knew and worked with. But
+now that we have
+
+470
+00:35:52,890 --> 00:35:57,373
+2,000 people that have visibility into
+this. We don't have a good project
+
+471
+00:35:57,373 --> 00:36:02,408
+management system. That's something that's
+definitely on our roadmap to get set up
+
+472
+00:36:02,408 --> 00:36:03,350
+quickly.
+
+473
+00:36:03,350 --> 00:36:04,350
+Yeah.
+
+474
+00:36:05,720 --> 00:36:12,589
+Yeah, definitely happy to take any, any,
+advice or thoughts on how to do that.
+
+475
+00:36:13,510 --> 00:36:13,920
+- Thank you.
+
+476
+00:36:13,920 --> 00:36:15,600
+- Sorry.
+
+477
+00:36:17,310 --> 00:36:21,559
+- Just thank you. Ann Almgren has her hand
+up. Ann, you want to…
+
+478
+00:36:22,160 --> 00:36:23,040
+- Yes.
+
+479
+00:36:23,040 --> 00:36:26,329
+- Okay, so I don't know if this is the
+right time for this question, so tell me
+
+480
+00:36:26,329 --> 00:36:27,329
+if it's not.
+
+481
+00:36:27,390 --> 00:36:31,832
+there's… okay, so I understand, so you
+have only Markdown files, and I can… I can
+
+482
+00:36:31,832 --> 00:36:34,300
+get… download those, so I have those
+locally.
+
+483
+00:36:35,000 --> 00:36:38,969
+one of the things that I don't hear about
+us talking about as much is, you know, I
+
+484
+00:36:38,969 --> 00:36:42,987
+might be logging in through my laptop onto
+a workstation, and then I'm SSH-ing onto
+
+485
+00:36:42,987 --> 00:36:46,860
+Perlmutter. So I think a lot of people
+think in terms of I'm only on one system.
+
+486
+00:36:47,050 --> 00:36:50,279
+So, I understand I'm running the agent
+wherever I am locally.
+
+487
+00:36:50,490 --> 00:36:55,199
+I can either access… I can download the
+Genesis skills, but let's say the skill…
+
+488
+00:36:55,199 --> 00:36:59,909
+okay, let's take an example where the
+skill is, how do I download a certain data
+
+489
+00:36:59,909 --> 00:37:01,910
+from some publicly available repo?
+
+490
+00:37:02,280 --> 00:37:07,200
+I probably have Python scripts to do that.
+So, the skill, if I'm in my own little
+
+491
+00:37:07,200 --> 00:37:11,209
+world, the skill says, run this Python
+script, and go to this URL.
+
+492
+00:37:11,690 --> 00:37:17,010
+But if I'm downloading just the Markdown
+file, who owns the Python scripts?
+
+493
+00:37:18,180 --> 00:37:23,360
+- Yeah, so a lot of these, and let's see
+if I can go back quickly…
+
+494
+00:37:23,360 --> 00:37:26,666
+- bigger picture of you, because there's
+more pieces than just the markdown. I
+
+495
+00:37:26,666 --> 00:37:28,489
+understand the markdown orchestrating,
+but…
+
+496
+00:37:28,970 --> 00:37:31,808
+If you're gonna test, you have to have
+those, and anybody who doesn't have them
+
+497
+00:37:31,808 --> 00:37:33,209
+is going to get immediately frustrated.
+
+498
+00:37:33,750 --> 00:37:34,640
+- So.
+
+499
+00:37:34,640 --> 00:37:35,640
+- How does this work?
+
+500
+00:37:35,920 --> 00:37:42,839
+- Yeah, so every skill, requires that
+Markdown file. Most are co-packaged with
+
+501
+00:37:42,839 --> 00:37:46,210
+scripts, references, and other assets.
+
+502
+00:37:46,210 --> 00:37:51,220
+- package, I guess, where… where is the
+stuff living? Is it part of the Git repo
+
+503
+00:37:51,220 --> 00:37:55,290
+that I get it when I… I get the Python
+scripts when I get cloned?
+
+504
+00:37:55,510 --> 00:38:01,599
+- Yep. Yeah, so every skill is basically a
+directory, and then within that directory,
+
+505
+00:38:01,599 --> 00:38:07,473
+you need to have a file that's all caps,
+SKILL.md, but then all of these different
+
+506
+00:38:07,473 --> 00:38:09,049
+harnesses will read in
+
+507
+00:38:09,050 --> 00:38:15,662
+Scripts, references, assets, if they're
+also there in that templated, directory
+
+508
+00:38:15,662 --> 00:38:16,510
+structure.
+
+509
+00:38:16,510 --> 00:38:23,277
+So yeah, and then within that SKILL.md,
+there has to be usage examples, pointers,
+
+510
+00:38:23,277 --> 00:38:30,043
+etc, that go to those different scripts,
+in terms of how do you use this, when do
+
+511
+00:38:30,043 --> 00:38:31,129
+you use this,
+
+512
+00:38:31,130 --> 00:38:35,858
+And like I said, the beauty of skills is
+then an agent can riff on that and say,
+
+513
+00:38:35,858 --> 00:38:40,704
+oh, well, you know, the script might need
+XYZ change for this specific system, but
+
+514
+00:38:40,704 --> 00:38:42,950
+it does initially have to point there.
+
+515
+00:38:43,390 --> 00:38:47,880
+- Okay, so my question… so I just spent
+the weekend, and I'm a non-expert in this,
+
+516
+00:38:47,880 --> 00:38:52,425
+figuring out how to get 3 different forms
+of atmosphere-type data and bring it into
+
+517
+00:38:52,425 --> 00:38:56,750
+a format that I can use for my simulation
+code. And it occurs to me, this is an
+
+518
+00:38:56,750 --> 00:39:00,419
+obvious, like, there is no point in every
+user having to redo this.
+
+519
+00:39:00,560 --> 00:39:04,017
+So, it's an obvious skill, but I'm not
+seeing that in your current skill. It
+
+520
+00:39:04,017 --> 00:39:07,565
+seems like that's, like, the most obvious
+thing, is how to go get data, right?
+
+521
+00:39:07,565 --> 00:39:10,430
+People want to get data, there are Python
+scripts to go get it.
+
+522
+00:39:10,630 --> 00:39:14,157
+Why isn't your repo full of that right
+now? Because that seems like the lowest
+
+523
+00:39:14,157 --> 00:39:14,920
+hanging fruit.
+
+524
+00:39:14,920 --> 00:39:21,697
+- So, so I, I think there's the, the
+practical and the scientific reason. The
+
+525
+00:39:21,697 --> 00:39:28,209
+practical reason is because there would be
+hundreds or thousands of these.
+
+526
+00:39:29,070 --> 00:39:34,089
+I think from a science reason, this is
+something that is core to the mission of
+
+527
+00:39:34,089 --> 00:39:39,299
+Genesis, right? We have all of this data
+that we kind of refer to as stranded data
+
+528
+00:39:39,299 --> 00:39:44,382
+that lives everywhere, that you have one
+subject matter expert that knows how to
+
+529
+00:39:44,382 --> 00:39:47,940
+load it, you know, they're the guru. They
+feel the data.
+
+530
+00:39:47,940 --> 00:39:54,343
+But nobody else does. Nobody else can. At
+least at our lab, there's a lot of that,
+
+531
+00:39:54,343 --> 00:39:55,343
+right? Yeah.
+
+532
+00:39:55,740 --> 00:39:58,619
+And so… a lot of…
+
+533
+00:39:58,980 --> 00:40:05,191
+folks are interested in how do we take
+the, the, we'll call it vibes data, and
+
+534
+00:40:05,191 --> 00:40:11,083
+turn it into something that's more
+procedurable, procedural, reproducible,
+
+535
+00:40:11,083 --> 00:40:12,040
+usable, etc.
+
+536
+00:40:12,040 --> 00:40:16,593
+So I agree with you. I do think that that
+should be the case. I don't know if it
+
+537
+00:40:16,593 --> 00:40:20,179
+should live here. So that's kind of the
+two sides of that coin.
+
+538
+00:40:20,180 --> 00:40:22,099
+- And where would it live if not here?
+
+539
+00:40:23,140 --> 00:40:28,373
+- So, if… if that… if… I'll put it this
+way. If it's a skill that you think… I
+
+540
+00:40:28,373 --> 00:40:33,672
+mean, if you're part of a Genesis team and
+you think should live as part of the
+
+541
+00:40:33,672 --> 00:40:38,771
+Genesis skills, that, you know, maybe a
+dozen people might use, 100%, please
+
+542
+00:40:38,771 --> 00:40:41,320
+submit a PR, we would love to have it.
+
+543
+00:40:41,320 --> 00:40:46,140
+for folks in general, I… I think we're…
+
+544
+00:40:46,140 --> 00:40:52,001
+very soon gonna see, packaged with any…
+any library, any framework, a skills
+
+545
+00:40:52,001 --> 00:40:58,093
+folder. I… I've seen this in many cases
+already, especially, like, a lot of bio
+
+546
+00:40:58,093 --> 00:41:01,949
+folks, are… are doing this. I shouldn't
+say a lot.
+
+547
+00:41:01,950 --> 00:41:07,988
+I've worked with several different teams
+of, like, biochemistry, genomics folks who
+
+548
+00:41:07,988 --> 00:41:13,589
+are now updating all their frameworks with
+a skills folder, because they know
+
+549
+00:41:13,590 --> 00:41:18,290
+you know, eventually, an agent will be
+reading it, and humans probably will not
+
+550
+00:41:18,290 --> 00:41:18,710
+be.
+
+551
+00:41:18,710 --> 00:41:23,272
+And so skills are just gonna be part of,
+you know, almost like a requirements.txt.
+
+552
+00:41:23,272 --> 00:41:27,389
+You're gonna always have a skills folder
+that's packaged with any project.
+
+553
+00:41:29,330 --> 00:41:33,341
+- So I guess, okay, so that's… let me just
+follow up the question, that'll be quiet.
+
+554
+00:41:33,341 --> 00:41:36,110
+So, let's say we go with the Genesis
+skills approach, and…
+
+555
+00:41:36,680 --> 00:41:40,818
+the example I gave was getting data where
+all I need is some relatively small Python
+
+556
+00:41:40,818 --> 00:41:44,660
+scripts to go get it, but suppose, and I
+think you had an example coming up, I
+
+557
+00:41:44,660 --> 00:41:46,089
+actually want to execute some
+
+558
+00:41:46,150 --> 00:41:50,272
+packaged code, like, we have a bunch of,
+CASS people here, so we have a bunch of
+
+559
+00:41:50,272 --> 00:41:54,291
+FastMath folks here. So, FastMath people
+release software that can be used for
+
+560
+00:41:54,291 --> 00:41:58,619
+different things. So, the skill that you…
+the Markdown file you have is not going to
+
+561
+00:41:58,619 --> 00:42:01,350
+include, for example, the SUNDIALS
+executable, is it?
+
+562
+00:42:02,180 --> 00:42:05,763
+it's gonna tell you where to get it, or is
+the idea that you're gonna include…
+
+563
+00:42:05,763 --> 00:42:06,130
+Correct.
+
+564
+00:42:06,130 --> 00:42:07,980
+- But it would tell you where to get it.
+
+565
+00:42:07,980 --> 00:42:08,980
+- Okay.
+
+566
+00:42:09,310 --> 00:42:14,515
+- I mean, it could. So this is something
+we go back and forth on, right, around
+
+567
+00:42:14,515 --> 00:42:19,984
+generalizability. These obviously have to
+operate on more than a single system, and
+
+568
+00:42:19,984 --> 00:42:20,860
+so that is…
+
+569
+00:42:20,860 --> 00:42:23,990
+If you give me 5 more minutes, that is
+something we'll get to.
+
+570
+00:42:23,990 --> 00:42:25,300
+- Okay, why don't you continue? Thank you.
+
+571
+00:42:25,440 --> 00:42:28,430
+- Awesome. I very much appreciate the
+questions, though.
+
+572
+00:42:30,820 --> 00:42:36,000
+Where are we? Okay. So, where do the
+skills live? And why do they live there,
+
+573
+00:42:36,000 --> 00:42:41,450
+right? So, we have those that are relevant
+to everything within Genesis, and then
+
+574
+00:42:41,450 --> 00:42:45,150
+those that might be relevant to a specific
+project. So…
+
+575
+00:42:45,170 --> 00:42:49,806
+there is this open problem of finding the
+right balance. What is proper and
+
+576
+00:42:49,806 --> 00:42:54,628
+distributable to everybody, and what
+should live within a project, or within a
+
+577
+00:42:54,628 --> 00:42:55,679
+specific machine?
+
+578
+00:42:55,840 --> 00:43:01,203
+Which brings us to what are we working on
+now? And this is the key part, it wasn't
+
+579
+00:43:01,203 --> 00:43:02,969
+even 5 minutes, 30 seconds.
+
+580
+00:43:03,400 --> 00:43:07,339
+is mirroring to specific HPC systems.
+
+581
+00:43:07,540 --> 00:43:12,518
+So, not only are we going to have project-
+specific documentation that has to live at
+
+582
+00:43:12,518 --> 00:43:17,379
+specific systems, right? Like, especially
+within DOE, there are a lot of codes that
+
+583
+00:43:17,379 --> 00:43:22,064
+are tied to a specific lab, or a specific
+machine, a specific experiment, and so
+
+584
+00:43:22,064 --> 00:43:25,519
+those skills will never be relevant
+outside of that domain.
+
+585
+00:43:25,520 --> 00:43:29,999
+And then for, for, your example of.
+
+586
+00:43:30,100 --> 00:43:35,256
+specific simulations and pointing to where
+they live. Obviously, if I have a
+
+587
+00:43:35,256 --> 00:43:40,955
+generalizable skill that is pointing to an
+executable that lives not on the machine,
+
+588
+00:43:40,955 --> 00:43:46,518
+right, that's going to be a big problem.
+And so, we can then tailor and evolve the
+
+589
+00:43:46,518 --> 00:43:48,350
+skills on specific machines
+
+590
+00:43:48,350 --> 00:43:54,739
+for, you know, where that executable lives
+on Aurora, on Perlmutter.
+
+591
+00:43:55,030 --> 00:44:01,670
+Additionally, too, by having a single copy
+on the machine, this massively increases
+
+592
+00:44:01,670 --> 00:44:07,830
+our ability to, control, validate, update
+skills, because we have a centrally
+
+593
+00:44:07,830 --> 00:44:12,150
+maintained copy that lives on a machine,
+and there are
+
+594
+00:44:12,150 --> 00:44:17,825
+far fewer, unfortunately, far fewer HPC
+machines in the DOE than there are
+
+595
+00:44:17,825 --> 00:44:23,730
+scientists. And so, we can manage this
+across a dozen different machines with
+
+596
+00:44:23,730 --> 00:44:25,570
+machine-specific skills,
+
+597
+00:44:25,610 --> 00:44:30,143
+and update those so that folks, rather
+than having to clone and do all that
+
+598
+00:44:30,143 --> 00:44:34,675
+installation and verification on their
+own, can just say, hey, Claude Code,
+
+599
+00:44:34,675 --> 00:44:39,268
+here's my skills folder, and it's some
+shared directory that's accessible to
+
+600
+00:44:39,268 --> 00:44:40,779
+everybody on the machine.
+
+601
+00:44:40,780 --> 00:44:47,288
+We're working with all of the, leadership
+computing facilities and the, the resource
+
+602
+00:44:47,288 --> 00:44:51,550
+computing facility, as well as a few of
+the individual,
+
+603
+00:44:52,140 --> 00:44:59,566
+HPC systems tied to experiments, like we
+have here at PPPL, our new Stellar-AI
+
+604
+00:44:59,566 --> 00:45:03,660
+machine, that will be used to, control
+the,
+
+605
+00:45:04,020 --> 00:45:06,330
+new tokamak machine that we have.
+
+606
+00:45:06,330 --> 00:45:12,368
+hopefully coming online in the next couple
+months, knock on wood. And so we'll have
+
+607
+00:45:12,368 --> 00:45:17,824
+skills specific to those individual
+machines, those individual experiments,
+
+608
+00:45:17,824 --> 00:45:23,935
+working with facilities people there, not
+only for good and responsible HPC use, but
+
+609
+00:45:23,935 --> 00:45:27,500
+also just for efficiency and safety sake,
+really.
+
+610
+00:45:28,760 --> 00:45:33,239
+Additionally, one thing that the
+facilities folks are really interested in
+
+611
+00:45:33,239 --> 00:45:38,080
+with this paradigm is not just the skills,
+but also allowing for different agent
+
+612
+00:45:38,080 --> 00:45:43,043
+definitions. Many of the facilities have
+done this already, you know, of providing
+
+613
+00:45:43,043 --> 00:45:48,127
+a agents.md file that, like on Perlmutter,
+it says, I will not do, you know, massive
+
+614
+00:45:48,127 --> 00:45:52,787
+file system traversals, because if you
+have 100 agents doing that times 1,000
+
+615
+00:45:52,787 --> 00:45:53,250
+users.
+
+616
+00:45:53,250 --> 00:45:59,046
+you'll murder the file system in seconds.
+And so, the facilities folks are really
+
+617
+00:45:59,046 --> 00:46:04,842
+interested in maintaining not just the
+agent capability, but the agent definition
+
+618
+00:46:04,842 --> 00:46:06,559
+as well in the same way.
+
+619
+00:46:07,770 --> 00:46:13,241
+But then, like I said, as people change,
+workloads change, machines change over
+
+620
+00:46:13,241 --> 00:46:16,150
+time, we need to be able to evolve skills.
+
+621
+00:46:16,280 --> 00:46:21,199
+And this can even come from an agent
+that's using a skill that discovers, like,
+
+622
+00:46:21,199 --> 00:46:25,994
+hey, if I do something XYZ way, it saves
+20% on tokens. We want to be able to
+
+623
+00:46:25,994 --> 00:46:31,038
+incorporate that and move forward, and
+there's a lot of open research, especially
+
+624
+00:46:31,038 --> 00:46:32,470
+from the Frontier Labs.
+
+625
+00:46:32,960 --> 00:46:40,159
+on how to evolve skills properly. One
+really interesting use case of this, which
+
+626
+00:46:40,900 --> 00:46:45,942
+we're still thinking about how to balance
+this with the mirroring on HPC approach,
+
+627
+00:46:45,942 --> 00:46:50,860
+is how do you make personalized skills?
+What does it look like for an individual
+
+628
+00:46:50,860 --> 00:46:55,595
+user to start using this kind of broad,
+general set of skills, and then those
+
+629
+00:46:55,595 --> 00:47:00,575
+skills to become adapted to their specific
+working style, their specific machine,
+
+630
+00:47:00,575 --> 00:47:01,989
+their specific project?
+
+631
+00:47:01,990 --> 00:47:09,250
+And then another paradigm that is growing
+quite rapidly that we,
+
+632
+00:47:09,460 --> 00:47:14,191
+pretty soon after, Anthropic was the first
+to announce it, this idea of dreaming,
+
+633
+00:47:14,191 --> 00:47:18,513
+where in between runs, a agent goes and
+reviews sessions, and then reviews
+
+634
+00:47:18,513 --> 00:47:23,186
+memories and skills, and tries to rectify
+the two, and says, okay, I used skills
+
+635
+00:47:23,186 --> 00:47:27,975
+here, but I shouldn't have, or I didn't,
+and I should have, maybe this skill could
+
+636
+00:47:27,975 --> 00:47:30,370
+be updated, this memory could be updated.
+
+637
+00:47:30,370 --> 00:47:35,398
+And I think it was about a month or two
+after that, we piloted a system that, so
+
+638
+00:47:35,398 --> 00:47:40,049
+far, we don't have many users, maybe a
+dozen, within the DOE complex. It's
+
+639
+00:47:40,049 --> 00:47:43,129
+definitely not ready for production by any
+means.
+
+640
+00:47:43,230 --> 00:47:50,487
+But, this, this idea of dreaming as a way
+to, incorporate your actual sessions into,
+
+641
+00:47:50,487 --> 00:47:56,794
+skills and memories automatically. But
+this has gotten a lot of attention
+
+642
+00:47:56,794 --> 00:48:00,250
+recently, because I think now it's been,
+
+643
+00:48:00,580 --> 00:48:06,089
+completely deployed in Claude Code, where
+Claude just does this for you regardless.
+
+644
+00:48:06,320 --> 00:48:12,866
+And I know for a fact that Claude chat and
+ChatGPT both do this now. But I'm fairly
+
+645
+00:48:12,866 --> 00:48:15,469
+certain it's also in Claude Code.
+
+646
+00:48:15,970 --> 00:48:20,779
+But yeah, this idea of evolving skills is
+really, really important, we think.
+
+647
+00:48:21,980 --> 00:48:27,623
+So, I mean, this is just an example of
+where you're taking traces, you see where
+
+648
+00:48:27,623 --> 00:48:28,623
+failures are,
+
+649
+00:48:28,660 --> 00:48:35,167
+you propose a fix, run a few tests, and
+then a person might merge it, or might use
+
+650
+00:48:35,167 --> 00:48:39,769
+it individually. Again, like I said, we
+don't have a good,
+
+651
+00:48:40,030 --> 00:48:46,147
+good solution of how to, balance this with
+the centrally managed approach, but we
+
+652
+00:48:46,147 --> 00:48:51,660
+think that there is definitely
+opportunity, around things like if we have
+
+653
+00:48:51,660 --> 00:48:57,853
+everybody evolving their own Aurora usage
+skill, being able to merge those skills,
+
+654
+00:48:57,853 --> 00:48:59,439
+and kind of have this
+
+655
+00:48:59,440 --> 00:49:03,444
+almost federated learning idea, right?
+Where everybody is training their own
+
+656
+00:49:03,444 --> 00:49:07,816
+skill individually, and then we figure out
+a good way to merge that of all the good
+
+657
+00:49:07,816 --> 00:49:08,660
+lessons learned.
+
+658
+00:49:08,660 --> 00:49:13,966
+So that's, that's kind of as far as we've
+gotten on that, thought process, but this
+
+659
+00:49:13,966 --> 00:49:16,459
+is definitely an open area of research.
+
+660
+00:49:17,250 --> 00:49:22,693
+And then finally, one aspect of this, is
+if you're able to capture, kind of, the
+
+661
+00:49:22,693 --> 00:49:27,660
+operational things that you do across
+different sessions, this can really
+
+662
+00:49:27,660 --> 00:49:32,150
+operate as a form of procedural and
+persistent memory, for agents.
+
+663
+00:49:32,150 --> 00:49:38,870
+We think that that's really important.
+Agent memory, you know, if 2026 was the
+
+664
+00:49:38,870 --> 00:49:41,110
+year of agents, 2027 will…
+
+665
+00:49:41,110 --> 00:49:46,499
+well, we'll probably say the first half of
+2027 is the year of memory, and probably
+
+666
+00:49:46,499 --> 00:49:51,627
+will turn into the year of continual
+learning in the latter half. Whether those
+
+667
+00:49:51,627 --> 00:49:53,640
+go hand in hand, we don't know.
+
+668
+00:49:53,850 --> 00:50:01,255
+But, really, this is… this is to say, if
+we throw the personalization together with
+
+669
+00:50:01,255 --> 00:50:03,039
+the dreaming aspect,
+
+670
+00:50:03,370 --> 00:50:08,518
+It's just answering the question, how do
+we go from the thousands of traces each
+
+671
+00:50:08,518 --> 00:50:13,731
+scientist has to skills that make their
+workflows more reliable, more robust, and
+
+672
+00:50:13,731 --> 00:50:15,790
+much, much more token efficient?
+
+673
+00:50:17,070 --> 00:50:20,459
+And then I think this is the final point,
+
+674
+00:50:20,460 --> 00:50:25,401
+We are starting to think more about, skill
+safety, and evaluating skills well. First
+
+675
+00:50:25,401 --> 00:50:29,812
+and foremost, from an efficiency
+standpoint, we just want to say, if we run
+
+676
+00:50:29,812 --> 00:50:34,106
+the same workflow with and without a
+skill, does the output even look any
+
+677
+00:50:34,106 --> 00:50:38,400
+different? Does the agent invoke the
+skill, or does it not if it's there?
+
+678
+00:50:38,400 --> 00:50:43,106
+if so, what was the difference of token
+usage, right? Those are just very
+
+679
+00:50:43,106 --> 00:50:48,391
+operationally verifiable things. And then
+we're starting to work… there's a safety
+
+680
+00:50:48,391 --> 00:50:52,710
+team within Genesis, and we're starting to
+work with them on how to
+
+681
+00:50:52,710 --> 00:50:59,844
+actually, we're also working a bit with,
+representatives from a couple of the
+
+682
+00:50:59,844 --> 00:51:07,164
+Frontier Labs, about kind of this new,
+adversarial cyber defense of, evaluating
+
+683
+00:51:07,164 --> 00:51:09,110
+skills for potential,
+
+684
+00:51:09,500 --> 00:51:18,350
+we'll say, injection of bad instructions.
+You know, basically, we don't want skills
+
+685
+00:51:18,350 --> 00:51:21,229
+to be an attack vector, to…
+
+686
+00:51:21,230 --> 00:51:29,067
+the DOE complex, obviously. And especially
+when you are, pointing agents at anything
+
+687
+00:51:29,067 --> 00:51:33,079
+that is executable, there is always a
+risk.
+
+688
+00:51:33,110 --> 00:51:38,859
+But we want to make sure that the marginal
+risk is as low as it physically can be.
+
+689
+00:51:41,400 --> 00:51:48,279
+So yeah, please come talk to us. Also,
+feel free to take anything, from our, our
+
+690
+00:51:48,279 --> 00:51:55,331
+repo, adapt it to your own needs, use this
+patterning. Like I said before, when we
+
+691
+00:51:55,331 --> 00:52:00,490
+came to the facilities, people with this
+idea of, of having,
+
+692
+00:52:00,720 --> 00:52:06,104
+Agent skills mirrored and maintained
+centrally on a machine. They immediately
+
+693
+00:52:06,104 --> 00:52:11,208
+took that pattern and said, hey, what if
+we did this for the entire agent
+
+694
+00:52:11,208 --> 00:52:16,731
+definition? And so I think there are
+probably a lot of areas where this type of
+
+695
+00:52:16,731 --> 00:52:17,640
+pattern could
+
+696
+00:52:17,640 --> 00:52:23,453
+become very, very useful. And if you guys
+are using skills or, have ideas in what we
+
+697
+00:52:23,453 --> 00:52:29,127
+can do better, right? Most of us, I'm a
+systems person by training. I, you know, I
+
+698
+00:52:29,127 --> 00:52:34,663
+just started doing AI once it became cool,
+just like everybody else. So, I think
+
+699
+00:52:34,663 --> 00:52:40,130
+we're all learning and developing on this
+together, plus things are changing so
+
+700
+00:52:40,130 --> 00:52:40,970
+rapidly that
+
+701
+00:52:40,970 --> 00:52:41,970
+you know.
+
+702
+00:52:42,110 --> 00:52:46,628
+every two weeks, you're basically learning
+a whole new skill set. So, any learnings,
+
+703
+00:52:46,628 --> 00:52:51,039
+anything new, anything you think we should
+be doing or should not be doing, please
+
+704
+00:52:51,039 --> 00:52:55,288
+definitely let us know. Let's compare
+notes. And I think with that, I will take
+
+705
+00:52:55,288 --> 00:52:58,730
+any more questions and just say, again,
+thank you for having me.
+
+706
+00:52:59,080 --> 00:53:03,529
+- Yeah, thank you very much, Matt. You can
+tell already by the questions we've had,
+
+707
+00:53:03,529 --> 00:53:07,925
+it's been a good thing. Other questions?
+Yeah, thank you. Yeah, good, nice to have
+
+708
+00:53:07,925 --> 00:53:12,213
+some clapping. If you have questions, I
+mean, we can do it informally. We have a
+
+709
+00:53:12,213 --> 00:53:16,555
+smaller group here. If we get to have a
+few, raise your hand if you haven't had a
+
+710
+00:53:16,555 --> 00:53:18,110
+chance to speak, so go ahead.
+
+711
+00:53:22,120 --> 00:53:28,459
+- Do we have a couple of minutes? So, so I
+wonder whether, Matt, you could, if you
+
+712
+00:53:28,459 --> 00:53:34,644
+have the terminal at hand, you can just
+show quickly the scripts directory. What
+
+713
+00:53:34,644 --> 00:53:36,499
+does a script look like?
+
+714
+00:53:37,810 --> 00:53:41,930
+- Sure, let me see if I can pull it up.
+
+715
+00:53:41,930 --> 00:53:42,840
+- Yeah, so we noticed…
+
+716
+00:53:42,840 --> 00:53:43,640
+- Can you still see my screen?
+
+717
+00:53:43,640 --> 00:53:44,990
+- It's the markup language.
+
+718
+00:53:44,990 --> 00:53:45,960
+- Yeah, I'm leaving.
+
+719
+00:53:45,960 --> 00:53:48,800
+Yep, we see your command line prompt. Go
+for it.
+
+720
+00:53:49,440 --> 00:53:52,860
+- Unfortunately, that only makes one of
+us, because the Zoom overlay… There we go.
+
+721
+00:53:55,320 --> 00:54:02,381
+- Now, I want to tee up a question, so…
+Mike, in your… wearing your E4S hat, do
+
+722
+00:54:02,381 --> 00:54:03,990
+you have plans to…
+
+723
+00:54:05,730 --> 00:54:08,179
+somehow connect the E4S and Genesis
+skills?
+
+724
+00:54:08,610 --> 00:54:12,399
+- Yeah, I think we need to figure that
+out. Yeah, absolutely.
+
+725
+00:54:12,400 --> 00:54:14,199
+- I'll speed that up after this, after
+this.
+
+726
+00:54:14,400 --> 00:54:15,400
+- Yep.
+
+727
+00:54:15,580 --> 00:54:20,590
+And it looks like while you're doing that,
+Satish has a question, is OpenCode in your
+
+728
+00:54:20,590 --> 00:54:21,769
+list of test agents?
+
+729
+00:54:22,640 --> 00:54:29,588
+- I don't believe so. I know Pi is, I
+don't believe OpenCode is. Happy to add
+
+730
+00:54:29,588 --> 00:54:34,370
+it. It's pretty easy to add, and I think
+OpenCode is…
+
+731
+00:54:35,130 --> 00:54:41,781
+is one of the more robust ones, so I would
+be shocked if there was something that Pi
+
+732
+00:54:41,781 --> 00:54:48,511
+can do, and Claude Code can do that, that…
+where are the ones with skills? Or, sorry,
+
+733
+00:54:48,511 --> 00:54:49,540
+with scripts.
+
+734
+00:54:49,540 --> 00:54:50,420
+- Yeah.
+
+735
+00:54:50,420 --> 00:54:52,030
+- You're in the Git repo now, right?
+
+736
+00:54:52,630 --> 00:54:53,240
+- Yeah.
+
+737
+00:54:53,240 --> 00:54:56,060
+- Okay, so you've gone in, and you've gone
+into Plasma Sim.
+
+738
+00:54:56,280 --> 00:54:58,050
+- Yeah, let's see.
+
+739
+00:55:00,760 --> 00:55:01,820
+Nope.
+
+740
+00:55:03,250 --> 00:55:05,270
+- Oh, so not all of them have scripts? No.
+
+741
+00:55:05,270 --> 00:55:09,310
+- Yeah, so this is… this is related to the
+question Ann asked earlier.
+
+742
+00:55:09,540 --> 00:55:14,580
+You know, how does this markup language
+trigger the scripts to act?
+
+743
+00:55:17,510 --> 00:55:24,079
+- So, so the agent will identify whether
+or not it wants to use… there we go.
+
+744
+00:55:24,590 --> 00:55:26,270
+- Yeah, that will be useful.
+
+745
+00:55:28,030 --> 00:55:29,050
+- Here you go.
+
+746
+00:55:29,200 --> 00:55:30,620
+- So it's a Python, okay.
+
+747
+00:55:30,620 --> 00:55:37,768
+- Yeah, yeah, yeah. So, all these agent
+harnesses already have, inside of it,
+
+748
+00:55:37,768 --> 00:55:43,059
+ability to execute arbitrary Python code
+or bash scripts.
+
+749
+00:55:43,650 --> 00:55:51,969
+Some also include JavaScript, others, etc.
+And so within that SKILL.md,
+
+750
+00:55:52,910 --> 00:55:59,994
+definition, you will just say, like, here
+is my library of scripts, here's what…
+
+751
+00:55:59,994 --> 00:56:02,650
+Script, whichever one this is.
+
+752
+00:56:05,480 --> 00:56:11,465
+- Yeah, so in the SKILL.md file, you know,
+for this, in this folder, you would have
+
+753
+00:56:11,465 --> 00:56:13,989
+this particular Python file listed.
+
+754
+00:56:14,320 --> 00:56:14,880
+- Right.
+
+755
+00:56:14,880 --> 00:56:15,520
+- Yeah.
+
+756
+00:56:15,520 --> 00:56:17,200
+- So if we…
+
+757
+00:56:18,490 --> 00:56:22,966
+- It seems to me, if you're too
+successful, this is going to become
+
+758
+00:56:22,966 --> 00:56:24,570
+unwieldy really quickly.
+
+759
+00:56:24,840 --> 00:56:26,580
+- Yes,
+
+760
+00:56:26,580 --> 00:56:30,507
+- Have you thought about having…
+different… like, most… as you said, most
+
+761
+00:56:30,507 --> 00:56:32,820
+people don't need plasma simulation,
+right?
+
+762
+00:56:32,820 --> 00:56:33,580
+- Correct.
+
+763
+00:56:33,580 --> 00:56:37,484
+- So… but you don't… you want to have the
+plasma simulation and all the other
+
+764
+00:56:37,484 --> 00:56:41,742
+things. Can you have it so that you don't
+have to git clone the whole thing? I mean,
+
+765
+00:56:41,742 --> 00:56:44,480
+is that where you're going? You have to in
+some sense.
+
+766
+00:56:44,480 --> 00:56:51,743
+- So, so that is one of the things that
+we're working on with respect to the, HPC
+
+767
+00:56:51,743 --> 00:56:52,640
+mirroring.
+
+768
+00:56:52,640 --> 00:56:57,520
+is we know that for the majority of skill
+invocations, you're not just going to be
+
+769
+00:56:57,520 --> 00:57:02,400
+using Genesis skills, you're going to be
+using all the skills that are coming from
+
+770
+00:57:02,400 --> 00:57:04,959
+the Frontier Labs, and so we are working
+on
+
+771
+00:57:05,020 --> 00:57:10,248
+adding those as basically Git modules,
+that you can selectively turn on and off
+
+772
+00:57:10,248 --> 00:57:15,740
+when you pull those down, or specifically
+when we mirror to the different machines.
+
+773
+00:57:16,250 --> 00:57:18,810
+In terms of, like, why do we have the…
+
+774
+00:57:18,810 --> 00:57:20,789
+- against that? I, I, I worry…
+
+775
+00:57:21,390 --> 00:57:25,169
+There's a category of people that do
+everything on one of those machines.
+
+776
+00:57:25,430 --> 00:57:27,880
+That's a really bad mindset to start with.
+
+777
+00:57:28,800 --> 00:57:32,958
+Most people are going… are jumping across
+machines, and so if you tell me it only
+
+778
+00:57:32,958 --> 00:57:37,218
+works if I run it on, you know, Perlmutter
+or Aurora, and I can't do it on my local
+
+779
+00:57:37,218 --> 00:57:37,980
+machine.
+
+780
+00:57:37,980 --> 00:57:39,619
+That's a huge obstacle.
+
+781
+00:57:39,800 --> 00:57:43,120
+- But, I mean, it depends on the type of
+skill, right?
+
+782
+00:57:43,130 --> 00:57:43,840
+- Form job.
+
+783
+00:57:43,840 --> 00:57:48,308
+- running these plasma simulations, I
+mean, I would be so jealous of you if you
+
+784
+00:57:48,308 --> 00:57:50,400
+had 100,000 GPUs on your laptop, but…
+
+785
+00:57:50,400 --> 00:57:51,639
+- But… but…
+
+786
+00:57:52,230 --> 00:57:56,061
+there's a… there's a… there's a lot of
+science that happens that I'm gonna
+
+787
+00:57:56,061 --> 00:58:00,461
+prototype, and maybe, like, for example, I
+need to go get the data, but I'm gonna run
+
+788
+00:58:00,461 --> 00:58:03,670
+a small simulation, a test run, before I
+go launch my big job.
+
+789
+00:58:03,670 --> 00:58:04,670
+- Yeah.
+
+790
+00:58:05,140 --> 00:58:09,237
+- I'm just saying, beware of this
+mentality that it only works… because if I
+
+791
+00:58:09,237 --> 00:58:13,119
+can only test it once I get onto
+Perlmutter or Aurora, and I can't do it
+
+792
+00:58:13,119 --> 00:58:14,790
+locally, I'm dead in my tracks.
+
+793
+00:58:14,790 --> 00:58:15,190
+- Yeah.
+
+794
+00:58:15,190 --> 00:58:20,401
+- 100%, and that side of, like, locally
+loading these is never going to go away.
+
+795
+00:58:20,401 --> 00:58:24,960
+At least as long as I'm involved, because
+I completely agree with you.
+
+796
+00:58:24,960 --> 00:58:29,240
+- But I'm saying that HPC-specific ones
+are a small subset, I think, of…
+
+797
+00:58:29,240 --> 00:58:30,000
+- Yes.
+
+798
+00:58:30,000 --> 00:58:30,940
+- Okay.
+
+799
+00:58:30,940 --> 00:58:35,984
+- Yeah, yeah, right… definitely, right
+now, that is very much true. And the
+
+800
+00:58:35,984 --> 00:58:41,095
+entire size of the repo is not so unwieldy
+at the moment. I think it's a few
+
+801
+00:58:41,095 --> 00:58:41,700
+megabytes
+
+802
+00:58:41,700 --> 00:58:46,719
+that downloading skills that are not
+useful to you is not a giant hit. But
+
+803
+00:58:46,719 --> 00:58:52,009
+that's why we make it where when you
+unpack these to specific projects, you're
+
+804
+00:58:52,009 --> 00:58:56,079
+only unpacking the skills that are
+relevant to that project.
+
+805
+00:58:56,100 --> 00:59:03,357
+So… so the down… the download rate,
+because most people have at least 512GB on
+
+806
+00:59:03,357 --> 00:59:10,334
+their laptops now, that's less of an
+issue. We don't have 512GB of, context
+
+807
+00:59:10,334 --> 00:59:12,009
+available in LLMs.
+
+808
+00:59:12,010 --> 00:59:15,621
+And so that's where we're doing most of
+our, how do we subset this for
+
+809
+00:59:15,621 --> 00:59:16,621
+efficiency's sake?
+
+810
+00:59:16,740 --> 00:59:21,143
+But I do definitely agree, like, once we
+get to probably a couple hundred skills,
+
+811
+00:59:21,143 --> 00:59:25,763
+which is something we foresee happening in
+the next year with these 2,000 new Genesis
+
+812
+00:59:25,763 --> 00:59:30,112
+members, that will be something that we
+have to think about. So I'm very open to
+
+813
+00:59:30,112 --> 00:59:33,210
+suggestions on how to do that properly and
+intentionally.
+
+814
+00:59:33,750 --> 00:59:37,290
+- Well, I think it's a little bit
+analogous to… so, for example, a bunch of
+
+815
+00:59:37,290 --> 00:59:41,113
+FastMath software is available separately,
+you know, individually as packages, or
+
+816
+00:59:41,113 --> 00:59:42,100
+through E4S.
+
+817
+00:59:42,100 --> 00:59:45,340
+how many people who work with it, how many
+people go through E4S?
+
+818
+00:59:45,650 --> 00:59:50,138
+Yeah, I'll defer to Mike, but, you know,
+there's a large community that doesn't go
+
+819
+00:59:50,138 --> 00:59:51,890
+through the master distribution.
+
+820
+00:59:52,470 --> 00:59:57,412
+- Yeah, for sure, yeah. Yeah, we at least
+serve as a set of recipes for a lot of
+
+821
+00:59:57,412 --> 01:00:02,230
+people, too, right? Not even, you know,
+it's an a la carte approach to things.
+
+822
+01:00:05,150 --> 01:00:06,150
+- No.
+
+823
+01:00:06,830 --> 01:00:13,296
+- Well, we are… we are just a little past
+the top of the hour here. A lot of good
+
+824
+01:00:13,296 --> 01:00:19,761
+questions. I don't know, just thinking on
+the fly here, Matt, we meet every other
+
+825
+01:00:19,761 --> 01:00:24,790
+month with just a discussion session, and
+maybe if you're open.
+
+826
+01:00:24,790 --> 01:00:29,295
+I mean, the next one is scheduled for
+January 4th, which is just after the
+
+827
+01:00:29,295 --> 01:00:34,347
+holiday break. I don't know, some people
+might still be on holiday break, but maybe
+
+828
+01:00:34,347 --> 01:00:39,339
+we, if you're available, we could have you
+join us for that session, then we could
+
+829
+01:00:39,339 --> 01:00:40,140
+continue on.
+
+830
+01:00:40,140 --> 01:00:45,330
+With a set of questions, because I have
+more myself, too. Would love to chat,
+
+831
+01:00:45,330 --> 01:00:47,150
+deeper about some of these.
+
+832
+01:00:47,800 --> 01:00:53,093
+- Yeah, no, definitely. I would love to
+join on the 4th. I can also put my email
+
+833
+01:00:53,093 --> 01:00:56,930
+here in the chat, in case anybody has
+questions. I'm also…
+
+834
+01:00:56,930 --> 01:00:57,500
+- Great.
+
+835
+01:00:57,500 --> 01:00:59,639
+- Unfortunately, very Google-able.
+
+836
+01:00:59,640 --> 01:01:01,259
+- Yeah, you are. Please feel free to go…
+
+837
+01:01:01,260 --> 01:01:01,660
+- you know.
+
+838
+01:01:01,660 --> 01:01:03,700
+- Find you, yeah.
+

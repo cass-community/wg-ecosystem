@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.690 --> 00:00:06.435
+So, if… if that… if… I'll put it this way.
+If it's a skill that you think… I mean, if
+
+00:00:06.435 --> 00:00:11.706
+you're part of a Genesis team and you
+think should live as part of the Genesis
+
+00:00:11.706 --> 00:00:16.910
+skills, that, you know, maybe a dozen
+people might use, 100%, please submit a
+
+00:00:16.910 --> 00:00:18.870
+PR, we would love to have it.
+
+00:00:18.870 --> 00:00:23.690
+for folks in general, I… I think we're…
+
+00:00:23.690 --> 00:00:29.551
+very soon gonna see, packaged with any…
+any library, any framework, a skills
+
+00:00:29.551 --> 00:00:35.643
+folder. I… I've seen this in many cases
+already, especially, like, a lot of bio
+
+00:00:35.643 --> 00:00:39.499
+folks, are… are doing this. I shouldn't
+say a lot.
+
+00:00:39.500 --> 00:00:45.538
+I've worked with several different teams
+of, like, biochemistry, genomics folks who
+
+00:00:45.538 --> 00:00:51.139
+are now updating all their frameworks with
+a skills folder, because they know
+
+00:00:51.140 --> 00:00:55.840
+you know, eventually, an agent will be
+reading it, and humans probably will not
+
+00:00:55.840 --> 00:00:56.260
+be.
+
+00:00:56.260 --> 00:01:00.822
+And so skills are just gonna be part of,
+you know, almost like a requirements.txt.
+
+00:01:00.822 --> 00:01:04.939
+You're gonna always have a skills folder
+that's packaged with any project.
+
