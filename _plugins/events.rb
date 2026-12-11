@@ -101,6 +101,8 @@ module WgEcosystem
       end
 
       body = m[2].gsub("./#{slug}/", "./")
+      # An event with a recording recap (<materials folder>/recap.md) gets a "Recap" pill on its card.
+      recap_url = File.exist?(File.join(File.dirname(path), slug, "recap.md")) ? "#{@site.baseurl}/seasons/#{season}/events/#{slug}/recap/" : nil
       {
         "title" => fm["title"].to_s,
         "type" => fm["type"],
@@ -114,6 +116,7 @@ module WgEcosystem
         "season" => season,
         "slug" => slug,
         "url" => "#{@site.baseurl}/seasons/#{season}/events/#{slug}/",
+        "recap_url" => recap_url,
         "starts_at" => starts_at,
         "ends_at" => ends_at,
         "body" => body,
