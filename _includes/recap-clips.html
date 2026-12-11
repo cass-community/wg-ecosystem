@@ -1,0 +1,23 @@
+{%- comment -%}
+Short highlight clips for an event recap page. Reads page.clips:
+  id, title, file, captions, length, at (start time in the full recording), topic (id in _data/topics.yml),
+  todo (optional: a consent or review still needed; shown as a visible TODO).
+Each clip has its own anchor (#clip-<id>) for sharing. "In context" seeks the full recording (recap-video.html).
+{%- endcomment -%}
+<div class="recap-clips">
+  {%- for c in page.clips %}
+  <figure class="recap-clip" id="clip-{{ c.id }}">
+    <video controls preload="metadata" playsinline src="{{ c.file }}#t=0.6">
+      <track kind="captions" src="{{ c.captions }}" srclang="en" label="English">
+    </video>
+    <figcaption>
+      <span class="recap-clip__title">{{ c.title }}</span>
+      <span class="recap-clip__meta">{{ c.length }} ·
+        <a href="#watch" data-t="{{ c.at }}">in context at {{ c.at }}</a> ·
+        <a href="#clip-{{ c.id }}">link</a> ·
+        <a href="{{ c.file }}" download>MP4</a></span>
+      {%- if c.todo %}<span class="recap-note recap-clip__todo">TODO: {{ c.todo }}</span>{% endif %}
+    </figcaption>
+  </figure>
+  {%- endfor %}
+</div>

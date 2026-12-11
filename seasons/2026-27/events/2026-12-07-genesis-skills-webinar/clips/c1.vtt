@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.986
+So, you know, I've said a lot about
+skills. What really is a skill? Well, it's
+
+00:00:05.986 --> 00:00:11.818
+just, it's a markdown file. It's a
+markdown file, sometimes they're packaged
+
+00:00:11.818 --> 00:00:18.034
+with some scripts, references, assets, but
+at the end of the day, it's a markdown
+
+00:00:18.034 --> 00:00:22.639
+file that says, what is the best way to
+accomplish XYZ task.
+
+00:00:22.780 --> 00:00:27.579
+Now, some of the best practices kind of
+vary depending on the…
+
+00:00:27.800 --> 00:00:32.941
+the target application, but skills really
+just are agent-first documentation, and
+
+00:00:32.941 --> 00:00:38.336
+that's the best way to think about it. And
+that's one of the design philosophies that
+
+00:00:38.336 --> 00:00:43.160
+we have started implementing, in our own
+design of skills, is how do we take
+
+00:00:43.160 --> 00:00:48.018
+you know, the many pages of Read the Docs
+for different libraries, different
+
+00:00:48.018 --> 00:00:53.004
+systems, and condense them down into a
+usable skill. Something that agents can
+
+00:00:53.004 --> 00:00:57.990
+read, right? Versus a web page that you as
+a human click through, search, etc.
+

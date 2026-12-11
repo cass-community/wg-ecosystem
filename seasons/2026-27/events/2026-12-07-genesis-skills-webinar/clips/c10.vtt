@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.040 --> 00:00:03.819
+There's a category of people that do
+everything on one of those machines.
+
+00:00:04.080 --> 00:00:06.530
+That's a really bad mindset to start with.
+
+00:00:07.450 --> 00:00:11.608
+Most people are going… are jumping across
+machines, and so if you tell me it only
+
+00:00:11.608 --> 00:00:15.868
+works if I run it on, you know, Perlmutter
+or Aurora, and I can't do it on my local
+
+00:00:15.868 --> 00:00:16.630
+machine.
+
+00:00:16.630 --> 00:00:18.269
+That's a huge obstacle.
+
+00:00:18.450 --> 00:00:21.770
+- But, I mean, it depends on the type of
+skill, right?
+
+00:00:21.780 --> 00:00:22.490
+- Form job.
+
+00:00:22.490 --> 00:00:26.958
+- running these plasma simulations, I
+mean, I would be so jealous of you if you
+
+00:00:26.958 --> 00:00:29.050
+had 100,000 GPUs on your laptop, but…
+
+00:00:29.050 --> 00:00:30.289
+- But… but…
+
+00:00:30.880 --> 00:00:34.711
+there's a… there's a… there's a lot of
+science that happens that I'm gonna
+
+00:00:34.711 --> 00:00:39.111
+prototype, and maybe, like, for example, I
+need to go get the data, but I'm gonna run
+
+00:00:39.111 --> 00:00:42.320
+a small simulation, a test run, before I
+go launch my big job.
+
+00:00:42.320 --> 00:00:43.320
+- Yeah.
+
+00:00:43.790 --> 00:00:47.887
+- I'm just saying, beware of this
+mentality that it only works… because if I
+
+00:00:47.887 --> 00:00:51.769
+can only test it once I get onto
+Perlmutter or Aurora, and I can't do it
+
+00:00:51.769 --> 00:00:53.440
+locally, I'm dead in my tracks.
+
+00:00:53.440 --> 00:00:53.840
+- Yeah.
+
+00:00:53.840 --> 00:00:59.051
+- 100%, and that side of, like, locally
+loading these is never going to go away.
+
+00:00:59.051 --> 00:01:03.610
+At least as long as I'm involved, because
+I completely agree with you.
+

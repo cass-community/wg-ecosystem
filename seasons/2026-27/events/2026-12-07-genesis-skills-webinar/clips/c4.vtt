@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.030 --> 00:00:06.194
+So one thing that we often ask, and you'll
+see why in a minute, is do we have too
+
+00:00:06.194 --> 00:00:12.282
+many skills? Right now, 36, we kind of
+think is not enough. There are still some
+
+00:00:12.282 --> 00:00:18.294
+major areas that we lack coverage, and so
+that's something that we're trying to
+
+00:00:18.294 --> 00:00:19.740
+actively build out.
+
+00:00:19.740 --> 00:00:25.644
+However, those 36 skills, just the names
+and descriptions, which are very tightly
+
+00:00:25.644 --> 00:00:31.038
+regulated on how long they can be in terms
+of reading these into the skill
+
+00:00:31.038 --> 00:00:32.010
+processing,
+
+00:00:32.010 --> 00:00:37.745
+engine, if you will, is already 2,700
+tokens. Now, versus today's frontier
+
+00:00:37.745 --> 00:00:43.557
+models that are all a million token
+context, 2700 is nothing. We have many,
+
+00:00:43.557 --> 00:00:49.757
+many domain scientists operating local
+coding agents, on some of our HPC systems
+
+00:00:49.757 --> 00:00:50.610
+within DOE.
+
+00:00:50.610 --> 00:00:54.060
+And many of these, A, will either have
+much…
+
+00:00:54.090 --> 00:01:00.133
+shorter context, you know, sometimes on
+the order of 16,000 tokens, so, you know,
+
+00:01:00.133 --> 00:01:03.640
+you're already burning through, what, 20%
+here?
+
+00:01:04.420 --> 00:01:10.322
+Or, you just have the fact that you're
+running many, many of these in parallel,
+
+00:01:10.322 --> 00:01:15.029
+and so if you're exposing 2,700 tokens to
+each and every agent,
+
+00:01:15.030 --> 00:01:20.152
+and taking out that KV space, now all of a
+sudden that's limiting the level of
+
+00:01:20.152 --> 00:01:25.536
+parallelism that you can achieve across an
+entire node, because now, if you have a
+
+00:01:25.536 --> 00:01:28.360
+thousand agents being served from one
+node.
+
+00:01:28.360 --> 00:01:34.040
+well, you actually now have 2.7 million
+tokens that are being taken up.
+

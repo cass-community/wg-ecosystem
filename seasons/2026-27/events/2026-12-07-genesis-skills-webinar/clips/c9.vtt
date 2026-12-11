@@ -1,0 +1,60 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:04.951
+We are starting to think more about, skill
+safety, and evaluating skills well. First
+
+00:00:04.951 --> 00:00:09.362
+and foremost, from an efficiency
+standpoint, we just want to say, if we run
+
+00:00:09.362 --> 00:00:13.656
+the same workflow with and without a
+skill, does the output even look any
+
+00:00:13.656 --> 00:00:17.950
+different? Does the agent invoke the
+skill, or does it not if it's there?
+
+00:00:17.950 --> 00:00:22.656
+if so, what was the difference of token
+usage, right? Those are just very
+
+00:00:22.656 --> 00:00:27.941
+operationally verifiable things. And then
+we're starting to work… there's a safety
+
+00:00:27.941 --> 00:00:32.260
+team within Genesis, and we're starting to
+work with them on how to
+
+00:00:32.260 --> 00:00:39.394
+actually, we're also working a bit with,
+representatives from a couple of the
+
+00:00:39.394 --> 00:00:46.714
+Frontier Labs, about kind of this new,
+adversarial cyber defense of, evaluating
+
+00:00:46.714 --> 00:00:48.660
+skills for potential,
+
+00:00:49.050 --> 00:00:57.900
+we'll say, injection of bad instructions.
+You know, basically, we don't want skills
+
+00:00:57.900 --> 00:01:00.779
+to be an attack vector, to…
+
+00:01:00.780 --> 00:01:08.617
+the DOE complex, obviously. And especially
+when you are, pointing agents at anything
+
+00:01:08.617 --> 00:01:12.629
+that is executable, there is always a
+risk.
+
+00:01:12.660 --> 00:01:18.409
+But we want to make sure that the marginal
+risk is as low as it physically can be.
+

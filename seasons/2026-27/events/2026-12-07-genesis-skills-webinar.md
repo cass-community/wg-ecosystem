@@ -16,9 +16,13 @@ description: >
   about encoding domain expertise for agents.
 ---
 
+**[Recording and recap](./2026-12-07-genesis-skills-webinar/recap/)**: the video with chapters and captions, short highlight clips, a summary, the topics discussed, Q&A, and links mentioned.
+
+- [Slides (PDF)](./2026-12-07-genesis-skills-webinar/2026-12-07-Genesis_Skills_Slides.pdf). License: TODO (as chosen by the presenter).
+
 Background:
 
-- [Genesis Skills repository](https://gitlab.osti.gov/genesis/genesis-skills). The catalog covers HPC systems and schedulers, data movement and metadata, AI-system evaluation and safety, literature search, multi-agent systems and plasma simulation. It works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI and LangChain Deep Agents.
+- [Genesis Skills repository](https://github.com/AI-ModCon/genesis-skills). The catalog covers HPC systems and schedulers, data movement and metadata, AI-system evaluation and safety, literature search, multi-agent systems and plasma simulation. It works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI and LangChain Deep Agents.
 
 ## About the speaker
 

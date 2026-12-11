@@ -1,0 +1,74 @@
+WEBVTT
+
+00:00:00.080 --> 00:00:06.720
+Additionally, too, by having a single copy
+on the machine, this massively increases
+
+00:00:06.720 --> 00:00:12.880
+our ability to, control, validate, update
+skills, because we have a centrally
+
+00:00:12.880 --> 00:00:17.200
+maintained copy that lives on a machine,
+and there are
+
+00:00:17.200 --> 00:00:22.875
+far fewer, unfortunately, far fewer HPC
+machines in the DOE than there are
+
+00:00:22.875 --> 00:00:28.780
+scientists. And so, we can manage this
+across a dozen different machines with
+
+00:00:28.780 --> 00:00:30.620
+machine-specific skills,
+
+00:00:30.660 --> 00:00:35.184
+and update those so that folks, rather
+than having to clone and do all that
+
+00:00:35.184 --> 00:00:39.708
+installation and verification on their
+own, can just say, hey, Claude Code,
+
+00:00:39.708 --> 00:00:44.292
+here's my skills folder, and it's some
+shared directory that's accessible to
+
+00:00:44.292 --> 00:00:45.800
+everybody on the machine.
+
+00:00:45.810 --> 00:00:50.289
+Additionally, one thing that the
+facilities folks are really interested in
+
+00:00:50.289 --> 00:00:55.130
+with this paradigm is not just the skills,
+but also allowing for different agent
+
+00:00:55.130 --> 00:01:00.093
+definitions. Many of the facilities have
+done this already, you know, of providing
+
+00:01:00.093 --> 00:01:05.177
+a agents.md file that, like on Perlmutter,
+it says, I will not do, you know, massive
+
+00:01:05.177 --> 00:01:09.837
+file system traversals, because if you
+have 100 agents doing that times 1,000
+
+00:01:09.837 --> 00:01:10.300
+users.
+
+00:01:10.300 --> 00:01:16.096
+you'll murder the file system in seconds.
+And so, the facilities folks are really
+
+00:01:16.096 --> 00:01:21.892
+interested in maintaining not just the
+agent capability, but the agent definition
+
+00:01:21.892 --> 00:01:23.609
+as well in the same way.
+

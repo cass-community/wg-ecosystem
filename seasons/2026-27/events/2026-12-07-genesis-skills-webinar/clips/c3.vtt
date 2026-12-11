@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.070 --> 00:00:04.399
+what I always tell people when they say,
+you know, when should I make a skill? When
+
+00:00:04.399 --> 00:00:08.728
+should I use a skill? I always tell them,
+like, if your agent can do it within 1 or
+
+00:00:08.728 --> 00:00:12.952
+2 tries, definitely do not use a skill. If
+you can do it within 3 to 5, you might
+
+00:00:12.952 --> 00:00:17.333
+need a skill, or maybe that could just be
+a prompting issue, right? Or something the
+
+00:00:17.333 --> 00:00:18.689
+agent can remember itself.
+
+00:00:18.770 --> 00:00:24.989
+The new paradigms of memory used with
+coding agents is really, really good now.
+
+00:00:25.290 --> 00:00:30.794
+Skills come into play when you have an
+agent that's not able to figure something
+
+00:00:30.794 --> 00:00:34.440
+out, or it might take 10 iterations or
+more to do it.
+
+00:00:34.440 --> 00:00:38.949
+Now the cool thing is, a lot of the
+leading coding agents already have a
+
+00:00:38.949 --> 00:00:44.084
+skill-building skill built into them. Try
+saying that 10 times fast. And what this
+
+00:00:44.084 --> 00:00:49.157
+allows for is the agents to look back at
+their own sessions and say, hey, it took
+
+00:00:49.157 --> 00:00:54.292
+me 10 times to do this thing correctly,
+how can I learn from that and package this
+
+00:00:54.292 --> 00:00:58.300
+into a robust instruction set that I can
+just look at next time?
+
