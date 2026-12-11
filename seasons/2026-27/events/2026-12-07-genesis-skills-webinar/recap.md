@@ -240,7 +240,7 @@ A smaller group stayed on for about half an hour of open discussion. That part i
 - **Where a library's skills should live.** Probably in a skills folder at the library's repository level, with a shared catalog taking skills used across project boundaries. A generic skill (for example, fetching public data) might sit in a catalog while a code-specific one stays with the code. Pulling whole library repositories in as submodules doesn't fit, and there is no clear rule yet.
 - **Plan for scale.** If the catalog works, it could see thousands of contributors, not dozens of skills, and should be designed for that now.
 
-**Agenda for Matt's return on January 4.** Matt agreed to join the [January 4 working session]({{ '/seasons/2026-27/events/2027-01-04-working-session-tbd/' | relative_url }}). Open questions to pick up:
+**Agenda for Matt's return on January 4.** Matt agreed to join the [January 4 working session]({{ '/seasons/2026-27/events/2027-01-04-genesis-skills-continued/' | relative_url }}). Open questions to pick up:
 
 1. Where should a library's skills live: its own repository, a shared catalog, or both? How does a catalog point to them without copying them?
 2. How should Genesis Skills and E4S relate?
