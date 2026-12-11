@@ -9,7 +9,7 @@ slides_pdf: ../2026-12-07-Genesis_Skills_Slides.pdf   # topic cards link slide n
 video:
   file: ../genesis-skills-2026-12-07.mp4   # self-hosted (1080p, 46 MB); not on YouTube by choice
   size: "46 MB"
-  poster: ../thumbs/ch01.jpg
+  poster: ../poster.jpg   # title slide (event announcement deck, slide 3)
   captions: ../genesis-skills-2026-12-07.vtt
   length: "61 minutes"
   chapters:
