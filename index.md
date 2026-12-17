@@ -15,7 +15,34 @@ header:
 
 ## Meetings {#meetings}
 
+{%- comment -%} Tea time: a standing invitation computed from its series in site.config.yml. No event file, no page, no trail. Shown first on the day itself. {%- endcomment -%}
+{%- assign tea = site.data.series_ics | where: "id", "teatime" | first %}
+{%- capture tea_card %}
+{%- if tea and tea.next_display %}
+  <div>
+    <h3 class="meetings__label">{% if tea.next_is_today %}Today{% else %}Next tea time{% endif %}</h3>
+    <div class="event-card event-card--teatime">
+      <span class="event-card__badges">
+        <span class="event-card__badge event-card__badge--teatime">Tea time</span>
+        {%- if tea.next_is_today %}
+        <span class="event-card__badge event-card__badge--today">Today</span>
+        {%- endif %}
+      </span>
+      <span class="event-card__title">{{ tea.name }}</span>
+      <span class="event-card__date">{{ tea.next_display }}</span>
+      <span class="event-card__desc">A standing invitation. Drop in for 30 minutes and think out loud. No recording, no notes, no archive.</span>
+      <span class="event-card__links">
+        {%- if tea.zoom %}<a href="{{ tea.zoom }}"><i class="fa-solid fa-fw fa-video" aria-hidden="true"></i> Join on Zoom</a>{% endif %}
+        {%- if tea.url %}<a href="{{ tea.url }}"><i class="fa-solid fa-fw fa-calendar-plus" aria-hidden="true"></i> Add to calendar (.ics)</a>{% endif %}
+        {%- if up.links.teatime_list %}<a href="{{ up.links.teatime_list }}"><i class="fa-solid fa-fw fa-envelopes-bulk" aria-hidden="true"></i> Tea time list</a>{% endif %}
+      </span>
+    </div>
+  </div>
+{%- endif %}
+{%- endcapture %}
+
 <div class="meetings">
+{%- if tea.next_is_today %}{{ tea_card }}{% endif %}
   <div>
     <h3 class="meetings__label">Next up</h3>
 {%- assign next = site.data.events_upcoming | first %}
@@ -34,28 +61,7 @@ header:
     <p>Nothing yet.</p>
 {%- endif %}
   </div>
-{%- comment -%} Tea time: a standing invitation computed from its series in site.config.yml. No event file, no page, no trail. {%- endcomment -%}
-{%- assign tea = site.data.series_ics | where: "id", "teatime" | first %}
-{%- if tea and tea.next_display %}
-  <div>
-    <h3 class="meetings__label">{% if tea.next_is_today %}Today{% else %}Next tea time{% endif %}</h3>
-    <div class="event-card event-card--teatime">
-      <span class="event-card__badges">
-        <span class="event-card__badge event-card__badge--teatime">Tea time</span>
-        {%- if tea.next_is_today %}
-        <span class="event-card__badge event-card__badge--today">Today</span>
-        {%- endif %}
-      </span>
-      {%- if tea.zoom %}
-      <a class="event-card__title event-card__link" href="{{ tea.zoom }}">{{ tea.name }}</a>
-      {%- else %}
-      <span class="event-card__title">{{ tea.name }}</span>
-      {%- endif %}
-      <span class="event-card__date">{{ tea.next_display }}</span>
-      <span class="event-card__desc">A standing invitation. Drop in for 30 minutes and think out loud. No recording, no notes, no archive.{% if tea.zoom %} Click to join on Zoom.{% endif %}</span>
-    </div>
-  </div>
-{%- endif %}
+{%- unless tea.next_is_today %}{{ tea_card }}{% endunless %}
 </div>
 
 [All upcoming meetings]({{ season_url }}#upcoming) &middot; [All past meetings and materials]({{ season_url }}#past)
