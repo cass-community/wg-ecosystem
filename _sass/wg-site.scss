@@ -57,6 +57,9 @@
 
 .event-card__badge--panel { background: #5b4b8a; }
 .event-card__badge--working-group-session { background: #2e7d5b; }
+.event-card__badge--teatime { background: #8a5a2b; }
+.event-card__badge--today { background: #a34f00; }
+.event-card--teatime { background: mix($primary-color, #fff, 8%); }
 
 /* The card is clickable as a whole through its title link; the Recap pill sits above that. */
 .event-card__link {
