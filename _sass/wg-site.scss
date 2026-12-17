@@ -60,6 +60,13 @@
 .event-card__badge--teatime { background: #8a5a2b; }
 .event-card__badge--today { background: #a34f00; }
 .event-card--teatime { background: mix($primary-color, #fff, 8%); }
+.event-card__links {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.3em 1.1em;
+  margin-top: 0.6em;
+  font-size: 0.9em;
+}
 
 /* The card is clickable as a whole through its title link; the Recap pill sits above that. */
 .event-card__link {
