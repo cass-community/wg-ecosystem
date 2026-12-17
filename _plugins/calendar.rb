@@ -53,6 +53,14 @@ module WgEcosystem
                     zoom: zoom, extra: ["RRULE:#{s['rrule']}"])
         add_file(site, "calendar", "#{id}.ics", calendar(ev))
         links << { "id" => id, "name" => s["name"], "url" => "#{site.baseurl}/calendar/#{id}.ics", "zoom" => zoom }
+        # Next occurrence (today or later), for the main page's Meetings panel.
+        # The daily rebuild keeps this current; nothing about the meeting is stored.
+        nxt = occurrence_on_or_after(s, Date.today)
+        if nxt
+          t = Time.local(nxt.year, nxt.month, nxt.day, h, m)
+          links.last.merge!("next_date" => nxt.iso8601, "next_is_today" => nxt == Date.today,
+                            "next_display" => t.strftime("%B %-d, %Y, %-l:%M %P %Z"))
+        end
       end
       site.data["series_ics"] = links
     end
@@ -89,15 +97,26 @@ module WgEcosystem
       return Date.parse(s["first_date"].to_s) if s["first_date"]
 
       rule = s["rrule"].to_s
-      by = rule[/BYDAY=([1-4])(SU|MO|TU|WE|TH|FR|SA)/, 0]
-      unless rule.include?("FREQ=MONTHLY") && by
+      unless monthly_rule?(rule)
         Jekyll.logger.abort_with("Calendar:", "series '#{s['id']}': can't derive the first date from rrule '#{rule}'; " \
                                  "set first_date (YYYY-MM-DD) on the series")
       end
+      occurrence_on_or_after(s, season_start) ||
+        Jekyll.logger.abort_with("Calendar:", "series '#{s['id']}': no occurrence found for rrule '#{rule}'")
+    end
+
+    def monthly_rule?(rule)
+      rule.include?("FREQ=MONTHLY") && rule.match?(/BYDAY=[1-4](SU|MO|TU|WE|TH|FR|SA)/)
+    end
+
+    # First date on or after `from` matching a monthly BYDAY rule; nil if none.
+    def occurrence_on_or_after(s, from)
+      rule = s["rrule"].to_s
+      return nil unless monthly_rule?(rule)
+
       n = rule[/BYDAY=(\d)/, 1].to_i
       wday = DAYS.index(rule[/BYDAY=\d(\w\w)/, 1])
       months = rule[/BYMONTH=([\d,]+)/, 1]&.split(",")&.map(&:to_i)
-      from = season_start
       d = Date.new(from.year, from.month, 1)
       36.times do
         if months.nil? || months.include?(d.month)
@@ -106,7 +125,7 @@ module WgEcosystem
         end
         d = d >> 1
       end
-      Jekyll.logger.abort_with("Calendar:", "series '#{s['id']}': no occurrence found for rrule '#{rule}'")
+      nil
     end
 
     def season_start
